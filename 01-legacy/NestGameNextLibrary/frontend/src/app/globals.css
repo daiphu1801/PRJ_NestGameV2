@@ -1,0 +1,642 @@
+/* Import Google Fonts - Space Mono for tech/monospace feel */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+    --primary: 186 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 220 15% 15%;
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 10% 40%;
+    --accent: 320 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 186 100% 42%;
+    --radius: 0.75rem;
+  }
+
+  [data-theme="dark"] {
+    --background: 220 20% 4%;
+    --foreground: 0 0% 95%;
+    --card: 220 20% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 220 20% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 186 100% 50%;
+    --primary-foreground: 220 20% 4%;
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 320 100% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 186 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+
+/* Glassmorphism Cards */
+@layer utilities {
+  .glass-card {
+    background: rgba(15, 20, 30, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 212, 255, 0.15);
+  }
+
+  .glass-card-strong {
+    background: rgba(10, 15, 25, 0.95);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+  }
+
+  [data-theme="light"] .glass-card-strong {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+  }
+
+  [data-theme="light"] .glass-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Buttons */
+@layer utilities {
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-semibold text-sm uppercase tracking-wider transition-all duration-300;
+    @apply bg-primary text-primary-foreground;
+    @apply hover:brightness-110 hover:shadow-lg hover:shadow-primary/30;
+    @apply active:scale-95;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 rounded-lg font-semibold text-sm uppercase tracking-wider transition-all duration-300;
+    @apply bg-transparent border-2 border-primary text-primary;
+    @apply hover:bg-primary/10 hover:shadow-lg hover:shadow-primary/20;
+    @apply active:scale-95;
+  }
+
+  .btn-gradient {
+    @apply px-6 py-3 rounded-lg font-semibold text-sm uppercase tracking-wider transition-all duration-300;
+    @apply text-white;
+    background: linear-gradient(135deg, #ff00ff 0%, #00d4ff 100%);
+    @apply hover:brightness-110 hover:shadow-lg;
+    @apply active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200;
+    @apply text-muted-foreground hover:text-foreground;
+  }
+
+  :root .btn-ghost:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  [data-theme="dark"] .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* Badge */
+@layer utilities {
+  .badge-live {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest;
+    @apply bg-primary/20 text-primary border border-primary/40;
+  }
+}
+
+/* Stats Card */
+@layer utilities {
+  .stats-card {
+    @apply px-6 py-4 rounded-xl text-center;
+    @apply bg-white/5 border border-white/10;
+  }
+
+  [data-theme="light"] .stats-card {
+    @apply bg-black/5 border-black/10;
+  }
+
+  .stats-value {
+    @apply text-2xl font-bold;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    background-image: linear-gradient(135deg, #00d4ff 0%, #00f5d4 100%);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .stats-label {
+    @apply text-xs uppercase tracking-widest text-muted-foreground mt-1;
+  }
+}
+
+
+
+/* Scrollbar */
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+
+/* Component Styles */
+@layer components {
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1;
+  }
+
+  /* Game Card Overlay */
+  .game-card-overlay {
+    @apply absolute inset-0 flex flex-col items-center justify-center;
+    @apply bg-gradient-to-t from-black/90 via-black/40 to-transparent;
+    @apply opacity-0 transition-all duration-300;
+  }
+}
+
+/* ===== Mobile Game Controls ===== */
+
+/* Fullscreen game container â€” safe for notch / Dynamic Island / home bar */
+.game-container {
+  height: 100dvh;
+  width: 100vw;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -ms-touch-action: none;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+/* Prevent zoom on all descendants â€” iOS Safari fix */
+.game-container * {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+/* Hide mobile-only elements when device has a fine pointer (mouse) */
+@media (pointer: fine) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* Portrait orientation overlay â€” force landscape */
+.portrait-overlay {
+  display: none;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  .portrait-overlay {
+    display: flex;
+  }
+}
+
+
+
+
+/* Emulator Canvas - Fill container width while maintaining aspect ratio */
+.emulator-canvas {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+#emulator-container canvas {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  image-rendering: pixelated;
+}
+
+/* Custom scrollbar for sidebar panels */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+}
+
+
+
+
+/* ==========================================
+   LOW PERFORMANCE MODE
+   Disables heavy effects for better performance on older devices
+   ========================================== */
+
+/* Disable all backdrop blur effects */
+.low-performance-mode *[class*="backdrop-blur"],
+.low-performance-mode .backdrop-blur-sm,
+.low-performance-mode .backdrop-blur-md,
+.low-performance-mode .backdrop-blur-lg,
+.low-performance-mode .backdrop-blur-xl,
+.low-performance-mode .backdrop-blur-2xl,
+.low-performance-mode .backdrop-blur-3xl {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Disable continuous animations */
+.low-performance-mode .animate-pulse,
+.low-performance-mode .animate-bounce,
+.low-performance-mode .animate-ping,
+.low-performance-mode .animate-float,
+.low-performance-mode .animate-float-slow,
+.low-performance-mode .animate-pulse-glow,
+.low-performance-mode .animate-drift,
+.low-performance-mode .animate-gradient {
+  animation: none !important;
+}
+
+/* Keep spin animation for loading indicators */
+.low-performance-mode .animate-spin {
+  animation: spin 1s linear infinite !important;
+}
+
+/* Disable heavy blur filters on background glows */
+.low-performance-mode [style*="filter: blur"] {
+  filter: none !important;
+  opacity: 0.3 !important;
+}
+
+/* Remove glass card backdrop effects */
+.low-performance-mode .glass-card,
+.low-performance-mode .glass-card-strong {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(15, 20, 30, 0.98) !important;
+}
+
+/* Simplify shadows */
+.low-performance-mode .shadow-2xl,
+.low-performance-mode .shadow-xl,
+.low-performance-mode .shadow-lg {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Reduce transition duration */
+.low-performance-mode * {
+  transition-duration: 0.1s !important;
+}
+
+/* Disable transform effects on hover */
+.low-performance-mode .hover\:scale-105:hover,
+.low-performance-mode .hover\:scale-110:hover,
+.low-performance-mode .hover\:-translate-y-1:hover,
+.low-performance-mode .hover\:-translate-y-2:hover {
+  transform: none !important;
+}
+
+/* Disable hover lift effects */
+.low-performance-mode .hover-lift:hover {
+  transform: none !important;
+}
+
+/* Force will-change auto */
+.low-performance-mode *:not(canvas):not(video) {
+  will-change: auto !important;
+}
+
+/* Simplify game card overlay */
+.low-performance-mode .game-card-overlay {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Reduce filter complexity on images */
+.low-performance-mode img {
+  filter: none !important;
+}
+
+/* Disable ring effects */
+.low-performance-mode [class*="ring-"] {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* ==========================================
+   LIGHT MODE OVERRIDES
+   Fix dark-mode-oriented utilities for light theme
+   :root applies to light (default), [data-theme="dark"] for dark
+   ========================================== */
+
+/* --- Background Overlays --- */
+/* bg-white/5 on white bg = invisible. Fix: use subtle dark overlay in light mode */
+:root .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+:root .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* --- Border Colors --- */
+:root .border-white\/5 {
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+:root .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+:root .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* --- Hover States --- */
+:root .hover\:bg-white\/5:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+:root .hover\:bg-white\/10:hover {
+  background-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+:root .hover\:border-white\/10:hover {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* --- Dividers / Separators --- */
+:root .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Gradient dividers: from-transparent via-white/10 to-transparent */
+:root .via-white\/10 {
+  --tw-gradient-via: rgba(0, 0, 0, 0.08) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(0, 0, 0, 0.08), var(--tw-gradient-to) !important;
+}
+
+/* --- Header & Nav --- */
+:root header.sticky {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+:root .bg-background\/80 {
+  background-color: rgba(245, 246, 250, 0.85) !important;
+}
+
+/* --- Shimmer / Shine effect --- */
+:root .via-white\/5 {
+  --tw-gradient-via: rgba(0, 0, 0, 0.03) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(0, 0, 0, 0.03), var(--tw-gradient-to) !important;
+}
+
+/* --- Black overlays for text readability on images --- */
+:root .bg-black\/50 {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* --- Glow effects: reduce in light mode --- */
+:root .glow-cyan {
+  box-shadow: 0 0 30px -10px hsl(186 100% 42% / 0.25) !important;
+}
+
+:root .glow-magenta {
+  box-shadow: 0 0 30px -10px hsl(320 100% 55% / 0.2) !important;
+}
+
+/* --- Shadow with primary color: soften for light mode --- */
+:root .shadow-primary\/30 {
+  --tw-shadow-color: hsl(186 100% 42% / 0.15) !important;
+}
+
+:root .shadow-primary\/10 {
+  --tw-shadow-color: hsl(186 100% 42% / 0.08) !important;
+}
+
+/* --- Background glow blobs: reduce intensity in light mode --- */
+:root [style*="filter: blur"] {
+  opacity: 0.25 !important;
+}
+
+/* --- Glass card fix for light mode (reinforce) --- */
+:root .glass-card {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.08);
+}
+
+:root .glass-card-strong {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 8px 30px -8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Low performance mode glass fix for light --- */
+/* --- Low performance mode glass fix for light --- */
+[data-theme="light"] .low-performance-mode .glass-card,
+[data-theme="light"] .low-performance-mode .glass-card-strong {
+  background: rgba(255, 255, 255, 0.98) !important;
+}
+
+/* --- Game card: light mode image overlay --- */
+:root .game-card-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%) !important;
+}
+
+/* --- Rating badge yellow in light mode --- */
+:root .bg-yellow-500\/10 {
+  background-color: rgba(234, 179, 8, 0.1) !important;
+}
+
+:root .border-yellow-500\/20 {
+  border-color: rgba(234, 179, 8, 0.25) !important;
+}
+
+:root .text-yellow-400 {
+  color: #b45309 !important;
+}
+
+:root .fill-yellow-400 {
+  fill: #b45309 !important;
+}
+
+/* --- Primary/accent alpha backgrounds --- */
+:root .bg-primary\/10 {
+  background-color: hsl(186 100% 42% / 0.1) !important;
+}
+
+:root .bg-primary\/20 {
+  background-color: hsl(186 100% 42% / 0.15) !important;
+}
+
+:root .hover\:bg-primary\/10:hover {
+  background-color: hsl(186 100% 42% / 0.12) !important;
+}
+
+/* --- Grid pattern: lighten for light mode --- */
+:root .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px) !important;
+}
+
+/* Restore dark mode defaults (prevent :root overrides bleeding into dark) */
+[data-theme="dark"] .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="dark"] .border-white\/5 {
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="dark"] .border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+[data-theme="dark"] .hover\:bg-white\/5:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .hover\:bg-white\/10:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="dark"] .hover\:border-white\/10:hover {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="dark"] .via-white\/10 {
+  --tw-gradient-via: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="dark"] .via-white\/5 {
+  --tw-gradient-via: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] header.sticky {
+  background-color: rgba(8, 12, 20, 0.8) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="dark"] .bg-background\/80 {
+  background-color: hsl(220 20% 4% / 0.8) !important;
+}
+
+[data-theme="dark"] .glass-card {
+  background: rgba(15, 20, 30, 0.8) !important;
+  border: 1px solid rgba(0, 212, 255, 0.15) !important;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .glass-card-strong {
+  background: rgba(10, 15, 25, 0.95) !important;
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .text-yellow-400 {
+  color: #facc15 !important;
+}
+
+[data-theme="dark"] .fill-yellow-400 {
+  fill: #facc15 !important;
+}
+
+[data-theme="dark"] .bg-yellow-500\/10 {
+  background-color: rgba(234, 179, 8, 0.1) !important;
+}
+
+[data-theme="dark"] .border-yellow-500\/20 {
+  border-color: rgba(234, 179, 8, 0.2) !important;
+}
+
+[data-theme="dark"] .bg-primary\/10 {
+  background-color: hsl(186 100% 50% / 0.1) !important;
+}
+
+[data-theme="dark"] .bg-primary\/20 {
+  background-color: hsl(186 100% 50% / 0.2) !important;
+}
+
+[data-theme="dark"] [style*="filter: blur"] {
+  opacity: 1 !important;
+}
+
+[data-theme="dark"] .game-card-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%) !important;
+}

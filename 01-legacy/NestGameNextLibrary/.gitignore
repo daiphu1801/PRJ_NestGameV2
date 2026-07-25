@@ -1,0 +1,79 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Backend
+backend/src/main/resources/application-local.yml
+backend/target/
+backend/docs/
+
+*.class
+
+# Docker
+*.tar
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/docs/
+
+# ROM Libraries (large files, do not commit)
+frontend/LibraryNes/Nes ROMs Complete 1 Of 4/
+frontend/LibraryNes/Nes ROMs Complete 2 Of 4/
+frontend/LibraryNes/Nes ROMs Complete 3 Of 4/
+frontend/LibraryNes/Nes ROMs Complete 4 Of 4/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.factorypath
+.settings/
+.eclipse/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# IDE merge artifacts
+*.resolved
+
+# Claude agent internal data
+.claude/
+.shared/
+
+# Environment
+.env
+.env.*
+!.env.example
+.env.local
+*.env
+
+# Compiled
+*.jar
+*.war
+
+# Render deployment (contains secrets, DO NOT COMMIT)
+render-backend.env
+
+scripts/*.log
+
+# J2ME Emulator Source (not needed for deployment)
+j2me-emulator/
+
+scripts/
