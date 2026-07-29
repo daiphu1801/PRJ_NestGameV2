@@ -25,3 +25,30 @@ Thư mục này chứa các tài liệu đặc tả thiết kế cơ bản, sơ 
 *   **[storage.md](file:///d:/prj_nestgameV2/03-bd/storage/storage.md):**
     *   *Vai trò:* Quy chuẩn lưu trữ file ROM game & Save State nhị phân trên MinIO/S3 (sử dụng Presigned URLs) kết hợp chiến lược lưu bộ nhớ đệm (caching strategy) trên Redis cho thông tin game và Leaderboards.
     *   *Mục đích:* Giúp tối ưu hóa băng thông tải file và tăng tốc truy vấn dữ liệu tĩnh.
+
+### 5. `screens/`
+*   **[screens/README.md](screens/README.md):** hợp đồng nội dung + luật phân chia hai trục.
+*   `screens/<màn>.md` — thiết kế cơ bản **theo màn hình**: vùng layout, danh mục thành phần,
+    trạng thái màn, API tiêu thụ (chỉ liệt kê + link), điều hướng, quyền truy cập.
+    *Chưa có file nào — viết khi màn đó sắp được dựng.*
+
+---
+
+## 🧭 Hai trục tài liệu
+
+| Trục | Thư mục | Đơn vị | Ai đọc |
+| :--- | :--- | :--- | :--- |
+| **Bounded Context** (backend) | `architecture/` · `database/` · `security/` · `storage/` | 1 module: `iam`, `catalog`, `savestate`, `interaction`, `tournament` | Người viết backend |
+| **Màn hình** (frontend) | `screens/` | 1 màn: `home_discovery`, `auth_modal`, … | Người dựng frontend |
+
+Vì sao hai trục: backend cắt theo ranh giới nghiệp vụ, nhưng **một màn hình thường chạm nhiều
+Bounded Context** (`game_playroom` cần `catalog` + `savestate` + `interaction`) nên không cắt màn
+theo BC được.
+
+**Luật cứng để không sinh drift:**
+1. Hợp đồng API định nghĩa đúng **một chỗ**: `04-dd/api/<module>.md`. `screens/` chỉ liệt kê + link.
+2. **Không có** schema DB / logic backend / cơ chế bảo mật trong `screens/` — chúng thuộc 4 thư mục kia.
+3. **Cùng slug xuyên tầng**: `home_discovery.md` xuất hiện ở `02-rd/screens/`, `03-bd/screens/`,
+   `04-dd/screens/`. `grep home_discovery` phải ra cả chuỗi.
+
+Chi tiết: [screens/README.md](screens/README.md).

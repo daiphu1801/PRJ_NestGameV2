@@ -1,0 +1,119 @@
+# ==========================================
+# Comprehensive .gitignore for PRJ_NestGameV2
+# ==========================================
+
+# --- AI & Editor / Tools ---
+AGENTS.md
+CLAUDE.md
+.claude/
+.gemini/
+.nexa/
+.gitnexus/
+.husky/
+.githooks/
+coding-rules/
+scripts/
+.idea/
+*.iml
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+.factorypath
+.eclipse/
+
+# --- Operating System Files ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# --- Environment & Secret Files ---
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.crt
+*.pfx
+
+# --- Logs & Databases ---
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Node.js / Web Frameworks (Frontend) ---
+node_modules/
+.next/
+out/
+dist/
+build/
+.nuxt/
+.vuepress/
+.cache/
+.parcel-cache/
+.turbo/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Java / Spring Boot / Maven / Gradle ---
+target/
+.gradle/
+build/
+*.class
+*.jar
+*.war
+*.ear
+*.aar
+
+# --- Android Development ---
+local.properties
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# --- Temporary & Backup Files ---
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+
+# --- Docker & Archive Files ---
+*.tar
+
+# --- Project Specific Ignored Folders ---
+06*/
+07*/
+06-plan/
+07-review/
+

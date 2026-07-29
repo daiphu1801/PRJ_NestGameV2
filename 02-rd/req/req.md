@@ -6,6 +6,21 @@ NestGame v2 bao gồm 5 Module chức năng chính, mỗi module có các yêu c
 * **Đăng ký / Đăng nhập:**
   - Hỗ trợ đăng ký bằng Email, mật khẩu được băm bằng thuật toán **BCrypt** (độ phức tạp rounds = 10).
   - Tích hợp đăng nhập bên thứ ba (Google, Facebook, Github, Yahoo...) sử dụng luồng PKCE an toàn, hỗ trợ liên kết nhiều tài khoản mạng xã hội vào cùng một tài khoản chính thông qua bảng liên kết riêng.
+* **Quy tắc xử lý xung đột Email khi đăng nhập OAuth (Account Conflict Policy):**
+  - Khi người dùng đăng nhập OAuth, hệ thống tra bảng `iam.user_social_accounts` theo cặp `(provider, provider_user_id)` và xử lý theo 3 nhánh:
+
+| Nhánh | Điều kiện | Xử lý |
+| :--- | :--- | :--- |
+| **(a) Đã liên kết** | Tìm thấy bản ghi `(provider, provider_user_id)` | Đăng nhập thành công, cấp Access + Refresh Token |
+| **(b) Email đã tồn tại nhưng chưa liên kết** | Không tìm thấy bản ghi liên kết, **nhưng** email từ provider đã tồn tại trong `iam.users.email` | ❌ **Từ chối đăng nhập.** Trả lỗi `EMAIL_ALREADY_REGISTERED` (HTTP 409) với hướng dẫn: *"Email này đã được đăng ký. Vui lòng đăng nhập bằng mật khẩu, sau đó vào Cài đặt → Tài khoản liên kết để kết nối {provider}."* **Tuyệt đối không tự động liên kết** |
+| **(c) Hoàn toàn mới** | Không có bản ghi liên kết, email chưa tồn tại | Tạo user mới + bản ghi liên kết. `password_hash = NULL`. Sinh `username` tự động từ email, thêm hậu tố số nếu trùng |
+
+  - **Vì sao không tự động liên kết ở nhánh (b):** Đây là lỗ hổng **Account Takeover qua Pre-registration**. Kẻ tấn công đăng ký tài khoản NestGame bằng email của nạn nhân (`victim@gmail.com`) trước, chờ nạn nhân đăng nhập bằng Google. Nếu hệ thống tự động liên kết, nạn nhân sẽ đăng nhập vào chính tài khoản mà kẻ tấn công đang giữ mật khẩu → kẻ tấn công đọc được toàn bộ dữ liệu của nạn nhân. Chiều ngược lại cũng nguy hiểm: nếu provider không xác thực email (`email_verified = false`), kẻ tấn công tạo tài khoản OAuth khai email của nạn nhân để chiếm tài khoản có sẵn.
+  - **Điều kiện tiên quyết bắt buộc:** chỉ chấp nhận email từ provider khi trường `email_verified` (Google) / `verified` (Github) trả về `true`. Nếu provider không cung cấp email hoặc email chưa xác thực → không tạo user, yêu cầu người dùng bổ sung và xác thực email qua OTP trước.
+* **Liên kết tài khoản mạng xã hội (Account Linking):**
+  - Việc liên kết **chỉ được thực hiện từ trạng thái đã đăng nhập**: người dùng vào Cài đặt → Tài khoản liên kết → chọn provider → hoàn tất luồng OAuth → hệ thống gắn `provider_user_id` vào chính `user_id` đang đăng nhập.
+  - Nếu `(provider, provider_user_id)` đó đã liên kết với một user khác → trả lỗi `SOCIAL_ACCOUNT_ALREADY_LINKED` (409).
+  - Cho phép hủy liên kết, **trừ khi** đó là phương thức đăng nhập cuối cùng còn lại (user có `password_hash = NULL` và chỉ còn 1 liên kết) → trả lỗi `LAST_AUTH_METHOD` (409) để tránh người dùng tự khóa mình khỏi tài khoản.
   - Cấp phát Access Token (JWT hết hạn sau 15 phút, lưu trong Header) và Refresh Token (hết hạn sau 7 ngày, lưu trong HTTP-Only cookie, SameSite=Strict).
 * **Quên mật khẩu & OTP:**
   - Hệ thống gửi mã OTP 6 chữ số qua Email (sử dụng Spring Mailer bất đồng bộ qua luồng ảo, cấu hình Gmail SMTP hoặc SendGrid). Mã OTP lưu trong Redis với TTL là 5 phút.
@@ -83,6 +98,45 @@ NestGame v2 bao gồm 5 Module chức năng chính, mỗi module có các yêu c
 * **Thể thức thi đấu:**
   - Đua tốc độ/điểm số bất đồng bộ (Asynchronous Speedrun/High Score) kết hợp cơ chế kiểm tra chống gian lận thông qua mã băm và kiểm tra tệp tin Replay phím bấm.
   - Đối kháng trực tiếp thời gian thực (Real-time Netplay Versus) đồng bộ hóa tín hiệu phím bấm giữa hai người chơi thông qua WebSockets và WebRTC DataChannel.
+
+### G. Yêu cầu Đa ngôn ngữ (Internationalization - i18n)
+
+> [!IMPORTANT]
+> i18n là yêu cầu **xuyên suốt (cross-cutting)**, không phải một module. Bắt buộc triển khai **ngay từ Phase 1**: bọc i18n cho một codebase đã có sẵn hàng trăm component là công việc tốn kém và dễ bỏ sót gấp nhiều lần.
+
+* **Ngôn ngữ hỗ trợ:** Tiếng Việt (`vi`, mặc định) và Tiếng Anh (`en`). Kiến trúc phải cho phép thêm ngôn ngữ mới **chỉ bằng cách thêm file dịch**, không sửa logic.
+
+* **Phân loại 4 nhóm nội dung cần dịch** (mỗi nhóm có cơ chế khác nhau):
+
+| Nhóm | Ví dụ | Cơ chế dịch | Nơi lưu bản dịch |
+| :--- | :--- | :--- | :--- |
+| **1. Chuỗi giao diện tĩnh** | Nút "Chơi ngay", nhãn form, tiêu đề menu | `next-intl` với message key | File JSON trong FE (`messages/vi.json`, `messages/en.json`) |
+| **2. Thông báo lỗi từ API** | "Email đã tồn tại", "Slot đang bị khóa" | **Backend chỉ trả `ErrorCode`**, Frontend map code → chuỗi đã dịch | File JSON trong FE (namespace `errors`) |
+| **3. Dữ liệu danh mục** | Tên thể loại ("Nhập vai" / "RPG"), tên hệ máy | Bảng dịch trong database | `catalog.category_translations`, `catalog.system_translations` |
+| **4. Email gửi đi** | Email OTP quên mật khẩu, email chào mừng | Spring `MessageSource` + template theo locale | `messages_vi.properties`, `messages_en.properties` ở Backend |
+
+* **Nguyên tắc cốt lõi cho nhóm 2 — Backend không dịch cho API:**
+  - Response lỗi của API **luôn** mang `error.code` (mã máy đọc, ví dụ `SAVE_SLOT_LOCKED`). Trường `error.message` chỉ là chuỗi tiếng Anh dùng cho log và debug, **Frontend không được hiển thị trực tiếp cho người dùng**.
+  - Frontend nhận `code`, tra file dịch để hiển thị đúng ngôn ngữ đang chọn. Nhờ vậy Backend không cần biết gì về ngôn ngữ, và thêm ngôn ngữ mới không phải deploy lại Backend.
+  - Ngoại lệ duy nhất là nhóm 4 (email): Backend **buộc** phải dịch vì nó là bên gửi nội dung trực tiếp tới người dùng.
+
+* **Lưu ngôn ngữ ưa thích của người dùng:**
+  - Thêm cột `preferred_locale VARCHAR(5) DEFAULT 'vi'` vào `iam.users`. Backend dùng giá trị này để chọn template khi gửi email (nhóm 4).
+  - Với khách chưa đăng nhập: xác định locale theo thứ tự ưu tiên **URL path → cookie `NEXT_LOCALE` → header `Accept-Language` → mặc định `vi`**.
+
+* **Yêu cầu về SEO (kéo theo từ NFR về SSR/SSG):**
+  - URL phải chứa locale để search engine index được từng phiên bản ngôn ngữ: `nestgame.me/games/mario` (vi, mặc định) và `nestgame.me/en/games/mario` (en).
+  - Mỗi trang phải sinh thẻ `hreflang` trỏ chéo giữa các phiên bản ngôn ngữ và thẻ `canonical`.
+  - `<html lang="...">` phải khớp locale đang hiển thị (yêu cầu accessibility — trình đọc màn hình dựa vào thuộc tính này để chọn giọng đọc).
+
+* **Định dạng theo vùng (Localization - l10n):**
+  - Ngày tháng, số, thời lượng chơi game phải định dạng qua `Intl.DateTimeFormat` / `Intl.NumberFormat` theo locale, **không** hardcode `DD/MM/YYYY`.
+  - Chuỗi có số lượng phải dùng cơ chế pluralization của ICU MessageFormat (ví dụ `{count, plural, =0 {chưa có bình luận} other {# bình luận}}`), không nối chuỗi thủ công.
+
+* **Phạm vi KHÔNG dịch (quyết định có chủ đích):**
+  - **Tên game (`catalog.games.title`)** giữ nguyên bản gốc — đây là danh từ riêng ("Super Mario Bros" không dịch sang tiếng Việt).
+  - **Mô tả game (`catalog.games.description`)** không đa ngôn ngữ ở Phase 1–2. Nếu cần sau này, bổ sung bảng `catalog.game_translations` theo đúng mẫu của `category_translations` — thiết kế hiện tại không cản trở việc mở rộng này.
+  - **Nội dung do người dùng tạo** (bình luận) không dịch tự động.
 
 ---
 

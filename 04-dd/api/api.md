@@ -2,20 +2,37 @@
 
 Dưới đây là danh sách các endpoint REST API cốt lõi của hệ thống, được nhóm theo module. Tất cả endpoint đều sử dụng tiền tố `/api/v1`.
 
+### Quy ước chung về Đa ngôn ngữ (i18n Contract)
+
+| Quy ước | Nội dung |
+| :--- | :--- |
+| **Header yêu cầu** | Client gửi `Accept-Language: vi` hoặc `en` trên mọi request. Thiếu header → Backend mặc định `vi` |
+| **Thông báo lỗi** | Backend **chỉ** trả `error.code` (mã máy đọc). Trường `error.message` là chuỗi tiếng Anh **dành cho log/debug**, Frontend **không được** hiển thị trực tiếp cho người dùng — phải map `code` sang bản dịch trong `messages/{locale}.json` |
+| **Dữ liệu danh mục** | Các endpoint `/categories`, `/systems` và các response nhúng chúng trả về `displayName` **đã dịch** theo `Accept-Language`, fallback về bản gốc (`vi`) nếu thiếu bản dịch |
+| **Dữ liệu game** | `title` luôn là bản gốc (danh từ riêng). `description` chưa đa ngôn ngữ ở Phase 1–2 |
+| **Email hệ thống** | Backend tự chọn template theo `iam.users.preferred_locale`, **không** theo header của request (email có thể gửi từ tiến trình nền không có request context) |
+
+> **Vì sao Backend không dịch thông báo lỗi:** giữ Backend hoàn toàn không biết gì về ngôn ngữ. Thêm một ngôn ngữ mới chỉ cần thêm file JSON ở Frontend, không phải deploy lại Backend. Đổi lại, Frontend bắt buộc phải có bản dịch cho **mọi** `ErrorCode` — cần test tự động đối chiếu enum `ErrorCode` với file dịch để bảo đảm điều này.
+
 ### A. Module IAM & Auth
 
 | Phương thức | Endpoint | Xác thực | Mô tả |
 | :--- | :--- | :---: | :--- |
 | `POST` | `/auth/register` | ❌ | Đăng ký tài khoản mới (email + mật khẩu) |
 | `POST` | `/auth/login` | ❌ | Đăng nhập, trả về Access Token (body) + Refresh Token (cookie) |
-| `POST` | `/auth/oauth/{provider}` | ❌ | Đăng nhập OAuth2 (Google, Facebook, Github...) |
+| `GET` | `/auth/oauth/{provider}/authorize` | ❌ | Khởi tạo luồng OAuth2: sinh `state` + `code_challenge` (PKCE S256), lưu Redis TTL 10 phút, trả URL redirect tới provider |
+| `POST` | `/auth/oauth/{provider}/callback` | ❌ | Hoàn tất OAuth2. Verify `state` → đổi code lấy token → xử lý 3 nhánh (xem BD §3b). Nhánh (b) trả **409 `EMAIL_ALREADY_REGISTERED`** |
 | `POST` | `/auth/refresh` | 🍪 Cookie | Gia hạn Access Token bằng Refresh Token cookie |
 | `POST` | `/auth/logout` | ✅ JWT | Đăng xuất, thu hồi Refresh Token |
 | `POST` | `/auth/forgot-password` | ❌ | Gửi mã OTP 6 chữ số qua email |
 | `POST` | `/auth/reset-password` | ❌ | Xác thực OTP và đặt mật khẩu mới |
 | `GET` | `/users/me` | ✅ JWT | Lấy thông tin hồ sơ cá nhân người dùng hiện tại |
-| `PUT` | `/users/me` | ✅ JWT | Cập nhật display name, bio, keybinding |
+| `PUT` | `/users/me` | ✅ JWT | Cập nhật display name, bio, keybinding, `preferredLocale` |
 | `PUT` | `/users/me/avatar` | ✅ JWT | Upload ảnh đại diện lên S3 |
+| `GET` | `/users/me/social-accounts` | ✅ JWT | Danh sách provider đã liên kết (kèm `linkedAt`, không trả `providerUserId`) |
+| `GET` | `/users/me/social-accounts/{provider}/authorize` | ✅ JWT | Khởi tạo luồng liên kết tài khoản **từ trạng thái đã đăng nhập** |
+| `POST` | `/users/me/social-accounts/{provider}/callback` | ✅ JWT | Hoàn tất liên kết vào user hiện tại. Đã liên kết với user khác → **409 `SOCIAL_ACCOUNT_ALREADY_LINKED`** |
+| `DELETE` | `/users/me/social-accounts/{provider}` | ✅ JWT | Hủy liên kết. Nếu là phương thức đăng nhập cuối cùng → **409 `LAST_AUTH_METHOD`** |
 
 ### B. Module Game Catalog
 

@@ -10,10 +10,12 @@ Tài liệu này đặc tả kiến trúc Next.js theo mô hình Feature-Sliced 
 2.  **Styling & Hiệu ứng:** 
     *   **TailwindCSS:** Thư viện style chính.
     *   **Framer Motion:** Xử lý các hoạt ảnh mượt mà cho menu, transitions và các thẻ game.
-3.  **Quản lý Trạng thái (State Management):**
+3.  **Đa ngôn ngữ (i18n):**
+    *   **next-intl:** Thư viện i18n cho App Router. Chọn `next-intl` thay vì `react-i18next` vì nó hỗ trợ **Server Components** nguyên bản (dịch được ngay trong RSC, không buộc component thành client-side), tích hợp sẵn routing theo locale và hỗ trợ ICU MessageFormat cho pluralization.
+4.  **Quản lý Trạng thái (State Management):**
     *   **TanStack Query (React Query):** Quản lý trạng thái từ máy chủ (caching, sync, optimistic updates).
     *   **Zustand:** Quản lý trạng thái giao diện nội bộ (modal, settings, keybindings).
-4.  **Giả lập Emulator:**
+5.  **Giả lập Emulator:**
     *   Thư viện **Nostalgist** tải động các lõi Libretro (FCEUmm cho NES, Nestopia) thông qua WebAssembly (WASM).
     *   *Dynamic Imports:* Tải tài nguyên WASM bất đồng bộ khi chơi game để giảm dung lượng file bundle ban đầu.
 
@@ -87,3 +89,99 @@ frontend/src/
 *   **Hệ thống giám sát lỗi Client-side (Sentry Observability):**
     *   Tích hợp **Sentry** ở client-side để tự động phát hiện và ghi lại các lỗi runtime chưa được xử lý (uncaught exceptions), lỗi bị bắt bởi các Error Boundaries, và lỗi gọi API (HTTP status ≥ 500).
     *   Cấu hình Sentry đính kèm thông tin ngữ cảnh ẩn danh (như loại trình duyệt, phiên bản OS, route hiện tại, và ID người dùng đã mã hóa) giúp đội ngũ phát triển dễ dàng tái hiện và vá lỗi từ xa.
+
+---
+
+## 5. Triển khai Đa ngôn ngữ (i18n Implementation)
+
+Yêu cầu chức năng đã đặc tả ở `02-rd/req/req.md` mục **G**. Phần này đặc tả cách hiện thực hóa trên Next.js App Router.
+
+### A. Chiến lược Routing theo Locale
+
+Sử dụng cấu hình `localePrefix: 'as-needed'` của `next-intl`:
+
+| URL | Locale | Ghi chú |
+| :--- | :--- | :--- |
+| `nestgame.me/games/mario` | `vi` | Locale mặc định **không có** prefix — URL sạch cho người dùng chính |
+| `nestgame.me/en/games/mario` | `en` | Locale phụ có prefix |
+
+Cấu trúc thư mục route bắt buộc phải bọc trong segment động `[locale]`:
+
+```text
+src/app/
+├── [locale]/                        # Mọi route đều nằm trong đây
+│   ├── layout.tsx                   # Set <html lang={locale}>, bọc NextIntlClientProvider
+│   ├── page.tsx                     # Trang chủ
+│   ├── games/[slug]/page.tsx
+│   └── settings/page.tsx
+├── api/                             # Route handlers — KHÔNG bọc trong [locale]
+└── sitemap.ts                       # Sinh sitemap cho cả 2 locale
+```
+
+`middleware.ts` ở root xử lý phát hiện và chuyển hướng locale theo thứ tự ưu tiên: **URL path → cookie `NEXT_LOCALE` → header `Accept-Language` → mặc định `vi`**.
+
+> [!WARNING]
+> `middleware.ts` sẽ đảm nhiệm **hai việc** cùng lúc: chuyển hướng locale (next-intl) và sinh CSP nonce (mục 3). Phải viết chúng hợp nhất trong một middleware duy nhất theo đúng thứ tự — Next.js chỉ cho phép một file `middleware.ts`. Đây là điểm dễ vỡ nếu triển khai hai tính năng này ở hai thời điểm khác nhau mà không để ý.
+
+### B. Vị trí file dịch trong kiến trúc FSD
+
+```text
+frontend/
+├── messages/                        # Ngoài src/ — file dịch không thuộc tầng FSD nào
+│   ├── vi.json
+│   └── en.json
+└── src/
+    ├── i18n/
+    │   ├── routing.ts               # Khai báo locales, defaultLocale, localePrefix
+    │   └── request.ts               # getRequestConfig — nạp message theo locale
+    └── shared/
+        ├── i18n/                    # Public API i18n cho toàn bộ tầng trên
+        │   └── index.ts             # re-export useTranslations, Link, redirect, getPathname...
+        └── ui/
+            └── locale-switcher.tsx  # Component đổi ngôn ngữ
+```
+
+Tổ chức message theo **namespace trùng tên slice FSD** để tra cứu dễ và tránh xung đột key:
+
+```json
+{
+  "common":   { "play": "Chơi ngay", "save": "Lưu", "cancel": "Hủy" },
+  "errors":   { "EMAIL_ALREADY_REGISTERED": "Email này đã được đăng ký...", "SAVE_SLOT_LOCKED": "..." },
+  "entities": { "game": { "playCount": "{count, plural, =0 {chưa có lượt chơi} other {# lượt chơi}}" } },
+  "features": { "authByCredentials": { "submit": "Đăng nhập" } },
+  "widgets":  { "header": { "library": "Thư viện" } },
+  "views":    { "home": { "title": "Khám phá game" } }
+}
+```
+
+> **Quy tắc bắt buộc:** mọi slice ở tầng `entities` trở lên **chỉ** được import i18n qua `@/shared/i18n`, không import trực tiếp từ `next-intl`. Nhờ vậy nếu sau này đổi thư viện i18n, chỉ phải sửa một file.
+
+### C. Ánh xạ ErrorCode → thông báo đã dịch
+
+Đây là mắt nối giữa quy ước API của Backend và i18n của Frontend. Backend chỉ trả mã lỗi (xem `04-dd/api/api.md`), Frontend chịu trách nhiệm dịch:
+
+```ts
+// shared/api/error-message.ts
+export function useErrorMessage() {
+  const t = useTranslations('errors');
+  return (error: ApiError): string =>
+    // Nếu chưa có bản dịch cho code này → fallback về thông báo lỗi chung,
+    // TUYỆT ĐỐI không hiển thị error.message thô từ Backend cho người dùng.
+    t.has(error.code) ? t(error.code) : t('UNKNOWN');
+}
+```
+
+Kèm test tự động (Vitest) đối chiếu: **mọi giá trị trong enum `ErrorCode` của Backend đều phải có key tương ứng trong cả `vi.json` và `en.json`**. Thiếu bản dịch = test đỏ, không phải phát hiện bởi người dùng.
+
+### D. Yêu cầu SEO & Accessibility
+
+*   `generateMetadata()` của mỗi route phải sinh `alternates.languages` cho đủ 2 locale (thẻ `hreflang`) và `alternates.canonical`.
+*   `sitemap.ts` phải liệt kê **cả hai** phiên bản URL của mỗi trang.
+*   `<html lang={locale}>` set động trong `[locale]/layout.tsx`.
+*   Component `LocaleSwitcher` phải giữ nguyên đường dẫn hiện tại khi đổi ngôn ngữ (dùng `usePathname` của next-intl, không dùng của `next/navigation` — bản của next-intl đã tự loại bỏ locale prefix).
+
+### E. Ba lỗi thường gặp cần phòng ngừa
+
+1. **Hardcode chuỗi tiếng Việt trong component.** Bật ESLint rule chặn literal tiếng Việt trong JSX (hoặc rà soát bằng regex ký tự có dấu trong CI). Không có cơ chế chặn tự động, i18n sẽ rò rỉ dần.
+2. **Nối chuỗi thủ công thay vì dùng ICU.** `"Có " + count + " bình luận"` sẽ sai ngữ pháp khi dịch sang ngôn ngữ có quy tắc số nhiều phức tạp. Luôn dùng `{count, plural, ...}`.
+3. **Dịch dữ liệu động ở client.** Tên thể loại/hệ máy đến từ database (nhóm 3), phải để Backend trả về bản dịch theo `Accept-Language`, **không** hardcode map trong file JSON của FE — nếu không, admin thêm thể loại mới sẽ phải deploy lại Frontend.

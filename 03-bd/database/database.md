@@ -26,6 +26,7 @@ CREATE TABLE iam.users (
     avatar_url VARCHAR(255),
     bio TEXT,
     keybinding_config TEXT,              -- Lưu JSON cấu hình phím điều khiển
+    preferred_locale VARCHAR(5) DEFAULT 'vi', -- 'vi' | 'en' — dùng để chọn template email (i18n nhóm 4)
     status VARCHAR(20) DEFAULT 'ACTIVE', -- ACTIVE, BANNED, PENDING
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
@@ -38,6 +39,8 @@ CREATE TABLE iam.user_social_accounts (
     provider VARCHAR(20) NOT NULL,       -- GOOGLE, FACEBOOK, GITHUB, YAHOO...
     provider_user_id VARCHAR(100) NOT NULL, -- ID người dùng từ bên thứ ba
     email VARCHAR(150),                  -- Email từ bên thứ ba (nếu có)
+    email_verified BOOLEAN DEFAULT FALSE,-- Provider có xác thực email này chưa (Google: email_verified)
+    linked_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- Thời điểm liên kết, phục vụ audit
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT unique_provider_user UNIQUE (provider, provider_user_id)
 );
@@ -146,7 +149,34 @@ CREATE TABLE catalog.game_categories (
     category_id INT REFERENCES catalog.categories(id) ON DELETE CASCADE,
     PRIMARY KEY (game_id, category_id)
 );
+
+-- ===== Bảng dịch dữ liệu danh mục (i18n nhóm 3) =====
+-- Cột `display_name` / `description` ở 2 bảng gốc bên trên được coi là bản GỐC (locale mặc định 'vi').
+-- Các bản dịch bổ sung lưu ở 2 bảng dưới đây.
+
+CREATE TABLE catalog.category_translations (
+    category_id INT REFERENCES catalog.categories(id) ON DELETE CASCADE,
+    locale VARCHAR(5) NOT NULL,          -- 'vi', 'en'
+    display_name VARCHAR(100) NOT NULL,
+    description TEXT,
+    PRIMARY KEY (category_id, locale)
+);
+
+CREATE TABLE catalog.system_translations (
+    system_id INT REFERENCES catalog.systems(id) ON DELETE CASCADE,
+    locale VARCHAR(5) NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    description TEXT,
+    PRIMARY KEY (system_id, locale)
+);
 ```
+
+> [!IMPORTANT]
+> **Quy tắc đọc dữ liệu đa ngôn ngữ:**
+> 1. Backend đọc locale từ header `Accept-Language` của request, `LEFT JOIN` bảng dịch tương ứng và **fallback về bản gốc** nếu thiếu bản dịch cho locale đó — thiếu bản dịch phải hiển thị tiếng Việt, không được hiển thị rỗng.
+> 2. Hai bảng này rất nhỏ và gần như không đổi → **cache toàn bộ vào Redis** theo key `cache:categories:{locale}` / `cache:systems:{locale}`, invalidate khi Admin sửa. Không JOIN lại ở mỗi request.
+> 3. **Không** đặt bản dịch của danh mục vào file JSON của Frontend: Admin có quyền thêm thể loại mới qua UI, nếu bản dịch nằm ở Frontend thì mỗi lần thêm thể loại phải deploy lại Frontend.
+> 4. Bảng `catalog.games` **không** có bảng dịch — tên game là danh từ riêng, mô tả game chưa đa ngôn ngữ ở Phase 1–2 (quyết định có chủ đích, xem RD mục G). Khi cần, thêm `catalog.game_translations` theo đúng mẫu này.
 
 ### C. Schema Lưu Tiến trình (`savestate`)
 
