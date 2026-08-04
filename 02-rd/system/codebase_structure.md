@@ -1,4 +1,4 @@
-# 🏗️ Cấu Trúc Codebase & Thiết Kế Module (Codebase Structure)
+# Cấu Trúc Codebase & Thiết Kế Module (Codebase Structure)
 
 Tài liệu này đặc tả cấu trúc Monorepo và sơ đồ phân tầng Clean Architecture chi tiết của các module Backend.
 
@@ -26,7 +26,7 @@ NestGameNextLibrary/                     # Thư mục gốc toàn bộ dự án 
 ├── 04-dd/                              # Thiết kế chi tiết API & Thuật toán (Detailed Design)
 │
 ├── 05-coding/                          # [SUBMODULE] Thư mục chứa mã nguồn v2 đang phát triển
-│   ├── backend/                        # Mã nguồn Spring Boot Modular Monolith
+│   ├── backend/                        # Mã nguồn Spring Boot 4 Modular Monolith (JDK 21)
 │   └── frontend/                       # Mã nguồn Next.js 16
 │
 ├── database/                           # Quản trị scripts cơ sở dữ liệu (Liquibase migrations, schema.sql)
@@ -37,7 +37,7 @@ NestGameNextLibrary/                     # Thư mục gốc toàn bộ dự án 
 
 ---
 
-## 2. Cấu trúc Mô-đun chi tiết của Backend (Spring Boot Modular Monolith)
+## 2. Cấu trúc Mô-đun chi tiết của Backend (Spring Boot 4 Modular Monolith)
 
 Backend được chia thành các Maven multi-modules để tách biệt ranh giới giữa các Bounded Contexts. Mỗi module (ví dụ: `nestgame-savestate`) tuân thủ cấu trúc phân tầng **Clean Architecture**:
 
@@ -69,16 +69,16 @@ nestgame-savestate/
 ## 3. Luồng xử lý dữ liệu chuẩn (Data Flow)
 
 ```text
-[HTTP POST Request] 
+[HTTP POST Request]
       │
-      ▼
+      ↓
 Presentation Layer (SaveStateController) -> Thực hiện Validate DTO đầu vào
       │
-      ▼ (Map DTO sang Domain Model)
+      ↓ (Map DTO sang Domain Model)
 Application Layer (SaveGameUseCase) -> Gọi xử lý nghiệp vụ bất đồng bộ, nén dữ liệu
       │
-      ├─► Infrastructure Layer (MinioStorageAdapter) -> Đẩy file nhị phân nén lên S3/MinIO
+      ├─→ Infrastructure Layer (MinioStorageAdapter) -> Đẩy file nhị phân nén lên S3/MinIO
       │
-      ▼ (Map Domain Model sang DB Entity)
+      ↓ (Map Domain Model sang DB Entity)
 Infrastructure Layer (SaveStateRepositoryImpl) -> Ghi Metadata xuống PostgreSQL
 ```

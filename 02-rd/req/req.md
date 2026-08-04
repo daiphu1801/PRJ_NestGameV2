@@ -1,4 +1,4 @@
-## 🎯 5. Đặc tả Yêu cầu Chức năng (Functional Requirements - PRD)
+## 5. Đặc tả Yêu cầu Chức năng (Functional Requirements - PRD)
 
 NestGame v2 bao gồm 5 Module chức năng chính, mỗi module có các yêu cầu kỹ thuật và trải nghiệm người dùng cụ thể:
 
@@ -12,7 +12,7 @@ NestGame v2 bao gồm 5 Module chức năng chính, mỗi module có các yêu c
 | Nhánh | Điều kiện | Xử lý |
 | :--- | :--- | :--- |
 | **(a) Đã liên kết** | Tìm thấy bản ghi `(provider, provider_user_id)` | Đăng nhập thành công, cấp Access + Refresh Token |
-| **(b) Email đã tồn tại nhưng chưa liên kết** | Không tìm thấy bản ghi liên kết, **nhưng** email từ provider đã tồn tại trong `iam.users.email` | ❌ **Từ chối đăng nhập.** Trả lỗi `EMAIL_ALREADY_REGISTERED` (HTTP 409) với hướng dẫn: *"Email này đã được đăng ký. Vui lòng đăng nhập bằng mật khẩu, sau đó vào Cài đặt → Tài khoản liên kết để kết nối {provider}."* **Tuyệt đối không tự động liên kết** |
+| **(b) Email đã tồn tại nhưng chưa liên kết** | Không tìm thấy bản ghi liên kết, **nhưng** email từ provider đã tồn tại trong `iam.users.email` | **Từ chối đăng nhập.** Trả lỗi `EMAIL_ALREADY_REGISTERED` (HTTP 409) với hướng dẫn: *"Email này đã được đăng ký. Vui lòng đăng nhập bằng mật khẩu, sau đó vào Cài đặt → Tài khoản liên kết để kết nối {provider}."* **Tuyệt đối không tự động liên kết** |
 | **(c) Hoàn toàn mới** | Không có bản ghi liên kết, email chưa tồn tại | Tạo user mới + bản ghi liên kết. `password_hash = NULL`. Sinh `username` tự động từ email, thêm hậu tố số nếu trùng |
 
   - **Vì sao không tự động liên kết ở nhánh (b):** Đây là lỗ hổng **Account Takeover qua Pre-registration**. Kẻ tấn công đăng ký tài khoản NestGame bằng email của nạn nhân (`victim@gmail.com`) trước, chờ nạn nhân đăng nhập bằng Google. Nếu hệ thống tự động liên kết, nạn nhân sẽ đăng nhập vào chính tài khoản mà kẻ tấn công đang giữ mật khẩu → kẻ tấn công đọc được toàn bộ dữ liệu của nạn nhân. Chiều ngược lại cũng nguy hiểm: nếu provider không xác thực email (`email_verified = false`), kẻ tấn công tạo tài khoản OAuth khai email của nạn nhân để chiếm tài khoản có sẵn.
@@ -36,17 +36,17 @@ NestGame v2 bao gồm 5 Module chức năng chính, mỗi module có các yêu c
 
 | Chức năng (Function) | Hành động (Action) | ROLE_USER | ROLE_ADMIN | Mô tả |
 | :--- | :--- | :---: | :---: | :--- |
-| **USER_PROFILE** | `UPDATE` | ✅ | ✅ | Cập nhật hồ sơ cá nhân |
-| **USER_MANAGEMENT** | `READ` / `UPDATE` | ❌ | ✅ | Xem danh sách user, ban/unban, phân vai trò |
-| **GAME_CATALOG** | `READ` | ✅ | ✅ | Xem danh sách game, tìm kiếm, tải ROM game |
-| | `CREATE` / `UPDATE` / `DELETE` | ❌ | ✅ | Quản trị game và hệ máy (CRUD) |
-| **SAVE_STATE** | `READ` / `CREATE` / `DELETE` | ✅ | ✅ | Tải, tạo và xóa các file save state cá nhân |
-| **COMMENT** | `CREATE` / `DELETE_OWN` | ✅ | ✅ | Đăng bình luận và tự xóa bình luận của mình |
-| | `DELETE_ANY` (MODERATE) | ❌ | ✅ | Xóa bình luận của bất kỳ ai (kiểm duyệt) |
-| **TOURNAMENT** | `READ` / `JOIN` | ✅ | ✅ | Đăng ký tham gia giải đấu và xem kết quả |
-| | `CREATE` / `UPDATE` / `DELETE` | ❌ | ✅ | Tạo giải đấu, xếp lịch, duyệt kết quả đấu |
-| **ADMIN_DASHBOARD** | `READ` | ❌ | ✅ | Xem dashboard báo cáo và thống kê toàn hệ thống |
-| **AUDIT_LOG** | `READ` | ❌ | ✅ | Xem nhật ký hoạt động của các Admin |
+| **USER_PROFILE** | `UPDATE` | | | Cập nhật hồ sơ cá nhân |
+| **USER_MANAGEMENT** | `READ` / `UPDATE` | | | Xem danh sách user, ban/unban, phân vai trò |
+| **GAME_CATALOG** | `READ` | | | Xem danh sách game, tìm kiếm, tải ROM game |
+| | `CREATE` / `UPDATE` / `DELETE` | | | Quản trị game và hệ máy (CRUD) |
+| **SAVE_STATE** | `READ` / `CREATE` / `DELETE` | | | Tải, tạo và xóa các file save state cá nhân |
+| **COMMENT** | `CREATE` / `DELETE_OWN` | | | Đăng bình luận và tự xóa bình luận của mình |
+| | `DELETE_ANY` (MODERATE) | | | Xóa bình luận của bất kỳ ai (kiểm duyệt) |
+| **TOURNAMENT** | `READ` / `JOIN` | | | Đăng ký tham gia giải đấu và xem kết quả |
+| | `CREATE` / `UPDATE` / `DELETE` | | | Tạo giải đấu, xếp lịch, duyệt kết quả đấu |
+| **ADMIN_DASHBOARD** | `READ` | | | Xem dashboard báo cáo và thống kê toàn hệ thống |
+| **AUDIT_LOG** | `READ` | | | Xem nhật ký hoạt động của các Admin |
 
 ### A2. Module Admin & Audit (Quản trị Hệ thống)
 * **Dashboard Thống kê:**
@@ -142,7 +142,7 @@ NestGame v2 bao gồm 5 Module chức năng chính, mỗi module có các yêu c
 
 ---
 
-## ⚙️ 7. Yêu cầu Phi chức năng (Non-Functional Requirements - NFR)
+## 7. Yêu cầu Phi chức năng (Non-Functional Requirements - NFR)
 
 Ngoài các yêu cầu chức năng, hệ thống cần đáp ứng các chỉ tiêu kỹ thuật phi chức năng sau:
 
@@ -173,6 +173,10 @@ Ngoài các yêu cầu chức năng, hệ thống cần đáp ứng các chỉ t
 ### F. Quy chuẩn Giao diện Liquidglass (UI/UX Standards)
 * **Độ tương phản (Contrast Ratio):** Tất cả các văn bản viết trên nền kính mỏng phải tuân thủ chuẩn WCAG 2.1 AA với độ tương phản tối thiểu là **4.5:1** đối với văn bản thường và **3:1** đối với văn bản lớn.
 * **Chuyển động (Transitions):** Thời gian phản hồi của mọi hiệu ứng di chuột (hover), đổi trạng thái (active) và chuyển trang trong Next.js không được vượt quá **200ms** để giữ trải nghiệm mượt mà.
-* **Khả năng tương thích thiết bị cấu hình thấp:** 
+* **Khả năng tương thích thiết bị cấu hình thấp:**
   - Hệ thống sử dụng truy vấn phương tiện `@media (prefers-reduced-motion)` để tự động tắt các hiệu ứng nhấp nháy neon, hạt nền chuyển động và giảm độ nhòe `backdrop-filter` trên các máy cấu hình thấp nhằm tối ưu CPU/GPU.
-  - Nếu trình duyệt không hỗ trợ `backdrop-filter` (ví dụ một số trình duyệt cũ hoặc thiết bị di động cấu hình quá yếu), hệ thống tự động chuyển sang chế độ dự phòng hiển thị nền màu tối không trong suốt (`bg-slate-950/95`).
+  - Nếu trình duyệt không hỗ trợ `backdrop-filter` (ví dụ một số trình duyệt cũ hoặc thiết bị di động cấu hình quá yếu), hệ thống tự động chuyển sang chế độ dự phòng hiển thị nền **trắng mờ không trong suốt** (`rgb(255 255 255 / 0.9)`) — cập nhật 2026-08-03 theo `DEC-2026-0803-light-mode-primary`; nền dự phòng cũ là màu tối, không còn đúng khi light mode là chế độ chính.
+* **Ngân sách `backdrop-filter`:** tối đa khoảng **8 phần tử mỗi màn**, chỉ dùng cho panel lớn. Thẻ nhỏ lặp lại nhiều lần (thẻ KPI, thẻ bình luận) phải dùng gradient đặc `.glass-card-flat`. `backdrop-filter` là thứ tốn GPU nhất trong giao diện này.
+* **Phạm vi thiết bị:** giao diện **tối ưu hiển thị cho desktop**, và **có** hỗ trợ responsive. Khi khung nhìn hẹp hơn bố cục đã thiết kế, bảng dữ liệu và ma trận cuộn ngang **trong khung riêng của chúng**; trang **không bao giờ** cuộn ngang toàn cục; không cắt bớt cột và không ẩn chức năng theo kích thước màn.
+  - Màn quản trị chốt mốc `min-width: 1320px` — xem `02-rd/screens/admin_dashboard.md` §2.
+  - Các màn còn lại chốt mốc riêng khi viết BD của từng màn; nguyên tắc ở trên áp dụng cho mọi màn.

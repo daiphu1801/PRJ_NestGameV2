@@ -19,7 +19,7 @@ NestGame v2 là nền tảng chơi game giả lập trên mây (Cloud Emulator) 
 - **Kiến trúc FE:** Feature-Sliced Design (FSD) (`app / views / widgets / features / entities / shared`) được kiểm soát bằng ESLint `eslint-plugin-boundaries`.
 
 #### Backend
-- **Core Framework:** Spring Boot (Modular Monolith) · JDK 21 (Virtual Threads)
+- **Core Framework:** Spring Boot 4.0 (Modular Monolith) · Spring Framework 7 · JDK 21 LTS (Virtual Threads)
 - **Architecture:** Clean Architecture 4 tầng (`Domain / Application / Infrastructure / Presentation`)
 - **Build System:** Maven Multi-Module
 - **Bounded Contexts (5 modules lõi):**
@@ -71,7 +71,7 @@ PRJ_NestGameV2/
 #### Yêu cầu Môi trường
 - **Node.js**: `>= 20.9.0`
 - **Package Manager**: `pnpm >= 11.17.0`
-- **Java SDK**: `JDK 21`
+- **Java SDK**: `JDK 21` (LTS — Spring Boot 4 yêu cầu tối thiểu JDK 17; dự án chốt 21 để dùng Virtual Threads)
 - **Docker & Docker Compose** (để chạy PostgreSQL, Redis, MinIO)
 
 #### Clone Repository
@@ -135,7 +135,7 @@ NestGame v2 is a Cloud Emulator Platform and Online Arcade Hub. The project has 
 - **FE Architecture:** Feature-Sliced Design (FSD) (`app / views / widgets / features / entities / shared`) strictly controlled via ESLint `eslint-plugin-boundaries`.
 
 #### Backend
-- **Core Framework:** Spring Boot (Modular Monolith) · JDK 21 (Virtual Threads)
+- **Core Framework:** Spring Boot 4.0 (Modular Monolith) · Spring Framework 7 · JDK 21 LTS (Virtual Threads)
 - **Architecture:** 4-Layer Clean Architecture (`Domain / Application / Infrastructure / Presentation`)
 - **Build System:** Maven Multi-Module
 - **Bounded Contexts (5 Core Modules):**
@@ -187,7 +187,7 @@ PRJ_NestGameV2/
 #### Prerequisites
 - **Node.js**: `>= 20.9.0`
 - **Package Manager**: `pnpm >= 11.17.0`
-- **Java SDK**: `JDK 21`
+- **Java SDK**: `JDK 21` (LTS — Spring Boot 4 baseline is JDK 17; this project pins 21 for Virtual Threads)
 - **Docker & Docker Compose** (for PostgreSQL, Redis, MinIO)
 
 #### Clone Repository

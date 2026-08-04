@@ -1,10 +1,10 @@
-# 🎮 Kế hoạch Tái cấu trúc & Xây dựng mới NestGame v2 (Arcade Hub)
+# Kế hoạch Tái cấu trúc & Xây dựng mới NestGame v2 (Arcade Hub)
 
 Tài liệu này vạch ra kế hoạch hoàn chỉnh từ ý tưởng, kiến trúc hệ thống (hướng Modular Monolith và Microservices), các công cụ kiểm soát chất lượng code, bảo mật nâng cao cho đến lộ trình thời gian chi tiết để xây dựng dự án **NestGame v2** từ đầu.
 
 ---
 
-## 💡 1. Ý tưởng Cốt lõi (Core Concept)
+## 1. Ý tưởng Cốt lõi (Core Concept)
 
 **NestGame v2** là một nền tảng **Web-based Retro Gaming Hub** cho phép người dùng chơi các trò chơi cổ điển (NES, SNES, GBA, J2ME...) trực tiếp trên trình duyệt web mà không cần cài đặt. Hệ thống mới sẽ được xây dựng lại từ đầu (Greenfield Project) để phục vụ mục tiêu học tập và thực hành các công nghệ tiên tiến nhất trong thiết kế hệ thống, tối ưu hóa hiệu năng, lập trình đa luồng và bảo mật phần mềm.
 
@@ -16,7 +16,7 @@ Tài liệu này vạch ra kế hoạch hoàn chỉnh từ ý tưởng, kiến t
 
 ---
 
-## 🏗️ 2. Thiết kế Hệ thống (System Design)
+## 2. Thiết kế Hệ thống (System Design)
 
 Hệ thống v2 có thể bắt đầu với mô hình **Modular Monolith** để giảm thiểu chi phí vận hành ban đầu, sau đó dễ dàng nâng cấp lên **Microservices** nhờ việc phân rã rõ ràng các Bounded Contexts.
 
@@ -35,7 +35,7 @@ graph TD
         Gateway --> Catalog[Game Catalog Module]
         Gateway --> SaveState[Save State Module]
         Gateway --> Interaction[Interaction & Community Module]
-        
+
         IAM -.->|Spring Domain Events| Interaction
         Catalog -.->|Spring Domain Events| SaveState
     end
@@ -44,7 +44,7 @@ graph TD
     SaveState -->|CompletableFuture / Async| S3[(MinIO / S3 Object Storage)]
     Catalog -->|Cache-Aside / Redis JSON| Cache[Redis Cache]
     Interaction -->|ZSet / Sorted Set| Leaderboard[Redis In-Memory DB]
-    
+
     IAM -->|JDBC / JPA| DB[(PostgreSQL Main DB)]
     Catalog -->|JDBC / JPA| DB
     SaveState -->|JDBC / JPA| DB
@@ -58,7 +58,7 @@ Nếu hệ thống mở rộng quy mô lớn (ví dụ: lượng người chơi 
 ```mermaid
 graph TD
     FE[Next.js Client App] -->|Route requests| APIGateway[Spring Cloud API Gateway]
-    
+
     subgraph Microservices [Dịch vụ phân tán]
         APIGateway -->|Auth & User API| IAMService[IAM Service]
         APIGateway -->|Game Metadata API| CatalogService[Catalog Service]
@@ -95,7 +95,7 @@ graph TD
 
 ---
 
-## 🚀 3. Các Tính năng Nâng cao Kỹ năng (Skill Builder Features)
+## 3. Các Tính năng Nâng cao Kỹ năng (Skill Builder Features)
 
 ### A. Lập trình Java Nâng cao (Java Advanced) & Đa luồng (Multithreading)
 1. **Java 21 Virtual Threads:**
@@ -150,7 +150,7 @@ graph TD
 
 ---
 
-## 📅 4. Lộ trình Thực hiện & Thời gian (Timeline: 12 Tuần)
+## 4. Lộ trình Thực hiện & Thời gian (Timeline: 12 Tuần)
 
 Lộ trình được thiết kế chia nhỏ thành các chặng chạy (Sprints), đảm bảo xây dựng hệ thống bền vững từ lõi ra ngoài.
 
@@ -165,7 +165,7 @@ Tuần 11 - 12: Load test (JMeter/k6), Quét bảo mật tự động bằng OWA
 
 ### Chi tiết các Sprints:
 
-#### 🏁 Sprint 1: Nền móng Hệ thống & Tooling Quality (Tuần 1 - 2)
+#### Sprint 1: Nền móng Hệ thống & Tooling Quality (Tuần 1 - 2)
 * **Backend:**
   - Setup Maven multi-module (cho Monolith) hoặc khởi tạo khung Repo Spring Boot độc lập (cho Microservices: Gateway, Config, Eureka, IAM, Catalog, SaveState).
   - Cấu hình Spring Boot 3.2 chạy trên Java 21 với Virtual Threads.
@@ -175,7 +175,7 @@ Tuần 11 - 12: Load test (JMeter/k6), Quét bảo mật tự động bằng OWA
 * **Frontend:**
   - Setup cấu trúc thư mục Next.js 16 FSD. Cấu hình Tailwind CSS theo tông màu Retro-Futurism: background `#0F0F23`, primary `#7C3AED`, secondary `#A78BFA`, accent `#F43F5E`.
 
-#### 🔐 Sprint 2: Xác thực & Bảo mật (Tuần 3 - 4)
+#### Sprint 2: Xác thực & Bảo mật (Tuần 3 - 4)
 * **Backend:**
   - Viết dịch vụ IAM an toàn. Cấu hình Spring Security với JWT Authentication.
   - Viết API đăng ký, đăng nhập và cấp phát cặp token: Access Token (JSON body) và Refresh Token (HTTP-Only Cookie).
@@ -185,7 +185,7 @@ Tuần 11 - 12: Load test (JMeter/k6), Quét bảo mật tự động bằng OWA
   - Tạo UI đăng ký/đăng nhập dạng Modal lồng kính (glassmorphism) đẹp mắt.
   - Cài đặt Axios Interceptor để xử lý tự động gia hạn token dưới nền khi nhận mã lỗi 401.
 
-#### 📦 Sprint 3: Database & Quản lý ROM Game (Tuần 5 - 6)
+#### Sprint 3: Database & Quản lý ROM Game (Tuần 5 - 6)
 * **Backend:**
   - Thiết kế database schema hoàn chỉnh. Tạo các composite indexes tối ưu cho truy vấn tìm kiếm và lọc game.
   - Xây dựng API quản lý game và category. Tải file ROM game trực tiếp lên MinIO bằng cơ chế bất đồng bộ, database chỉ lưu trữ metadata.
@@ -195,7 +195,7 @@ Tuần 11 - 12: Load test (JMeter/k6), Quét bảo mật tự động bằng OWA
   - Xây dựng trang chủ chứa thanh tìm kiếm thông minh (có debounce), danh mục game, game nổi bật.
   - Thiết kế các thẻ game có hiệu ứng zoom, glow và hiệu ứng glitch retro khi di chuột qua.
 
-#### 🕹️ Sprint 4: Giả lập NES & Cloud Save Engine (Tuần 7 - 8)
+#### Sprint 4: Giả lập NES & Cloud Save Engine (Tuần 7 - 8)
 * **Backend:**
   - Viết API Save State: Nhận file `.state` và ảnh chụp màn hình `.png` dạng multipart.
   - Sử dụng `CompletableFuture.runAsync` để đẩy file lên MinIO song song nhằm giảm thời gian block luồng.
@@ -205,7 +205,7 @@ Tuần 11 - 12: Load test (JMeter/k6), Quét bảo mật tự động bằng OWA
   - Thiết kế bảng điều khiển giả lập dạng CRT monitor cổ điển.
   - Phát triển tính năng chụp màn hình canvas làm ảnh thumbnail và tải ngược lên API Save State bất đồng bộ.
 
-#### 💬 Sprint 5: Real-time, Tính năng bổ sung & Tối ưu (Tuần 9 - 10)
+#### Sprint 5: Real-time, Tính năng bổ sung & Tối ưu (Tuần 9 - 10)
 * **Backend:**
   - Tích hợp Redis Sorted Set để cập nhật và trả về bảng xếp hạng người chơi chơi nhiều nhất theo tuần.
   - Setup Spring WebSocket Server phục vụ cho chat room dưới mỗi game và cập nhật trạng thái online của bạn bè.
@@ -214,7 +214,7 @@ Tuần 11 - 12: Load test (JMeter/k6), Quét bảo mật tự động bằng OWA
   - Thiết kế cửa sổ Chat room ngay bên cạnh khung giả lập game.
   - Xây dựng trang cá nhân (Profile) chứa lịch sử chơi, huy hiệu thành tựu và danh sách game yêu thích với giao diện đẹp mắt.
 
-#### 🛡️ Sprint 6: Load test, Security Scan & Đóng gói (Tuần 11 - 12)
+#### Sprint 6: Load test, Security Scan & Đóng gói (Tuần 11 - 12)
 * **Kiểm thử & Tối ưu:**
   - Sử dụng **k6** viết kịch bản load test giả lập 500 CCU đồng thời thực hiện thao tác chơi game và ghi nhận save state.
   - Chạy quét lỗ hổng ứng dụng tự động bằng **OWASP ZAP** trên môi trường Staging/Docker container để tìm kiếm các lỗi bảo mật XSS, SQLi, CSRF, cấu hình sai lầm SSL/TLS và session. Khắc phục tất cả các lỗi được ZAP phát hiện có mức độ nghiêm trọng từ Medium trở lên.

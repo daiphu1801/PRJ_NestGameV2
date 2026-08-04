@@ -1,4 +1,4 @@
-# 🎮 NestGame - Modern NES Game Library
+# NestGame - Modern NES Game Library
 
 ![NestGame Banner](frontend/public/home.png)
 
@@ -11,21 +11,21 @@
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Description |
 |---------|-------------|
-| 🎮 **1700+ Games** | Complete library of classic NES games |
-| 🌐 **Play Online** | No installation required, play directly in browser |
-| 👥 **2 Players** | Support for 2 players simultaneously |
-| 🔐 **User Auth** | Save progress, favorites, play history |
-| 🌙 **Dark/Light Mode** | Customizable theme |
-| 🌍 **Multi-language** | Vietnamese, English |
-| 📱 **Responsive** | Optimized for desktop |
+| **1700+ Games** | Complete library of classic NES games |
+| **Play Online** | No installation required, play directly in browser |
+| **2 Players** | Support for 2 players simultaneously |
+| **User Auth** | Save progress, favorites, play history |
+| **Dark/Light Mode** | Customizable theme |
+| **Multi-language** | Vietnamese, English |
+| **Responsive** | Optimized for desktop |
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 ### Home Page
 ![Home Page](frontend/public/home.png)
@@ -41,19 +41,19 @@
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ![Architecture](frontend/public/architectur.png)
 
 ---
 
-## 🔄 System Workflow
+## System Workflow
 
 ![Workflow](frontend/public/work_flow.png)
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 NestGame/
@@ -80,7 +80,7 @@ NestGame/
 
 ---
 
-## 🎨 Design Patterns
+## Design Patterns
 
 ### Backend (Spring Boot)
 
@@ -106,7 +106,7 @@ NestGame/
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ![Technology Stack](frontend/public/technology.png)
 
@@ -127,7 +127,7 @@ NestGame/
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Requirements
 - Node.js >= 20.9.0
@@ -187,7 +187,7 @@ Frontend runs at: `http://localhost:3000`
 
 ---
 
-## 🎮 Controls
+## Controls
 
 ### Player 1
 | Key | Action |
@@ -209,7 +209,7 @@ Frontend runs at: `http://localhost:3000`
 
 ---
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Games
 | Method | Endpoint | Description |
@@ -236,39 +236,39 @@ Frontend runs at: `http://localhost:3000`
 
 ---
 
-## 🔒 Security
+## Security
 
-- ✅ **Path Traversal Protection** - Prevents unauthorized file access
-- ✅ **Rate Limiting** - 100 requests/minute/IP
-- ✅ **Security Headers** - XSS, Clickjacking protection
-- ✅ **JWT Authentication** - Token-based auth
-- ✅ **Password Hashing** - BCrypt encryption
-- ✅ **CORS Configuration** - Cross-origin protection
+- **Path Traversal Protection** - Prevents unauthorized file access
+- **Rate Limiting** - 100 requests/minute/IP
+- **Security Headers** - XSS, Clickjacking protection
+- **JWT Authentication** - Token-based auth
+- **Password Hashing** - BCrypt encryption
+- **CORS Configuration** - Cross-origin protection
 
 ---
 
-## 🌐 Demo
+## Demo
 
 - **Live Demo**: [Coming Soon]
 - **API Docs**: `http://localhost:8080/api/swagger-ui.html`
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Bui Dai Phu** - [@daiphu1801](https://github.com/daiphu1801)
 
-- 🎓 Student at Hanoi University of Civil Engineering
-- 💼 Java Spring Boot | Web Development | Blockchain
+- Student at Hanoi University of Civil Engineering
+- Java Spring Boot | Web Development | Blockchain
 
 ---
 
-## 📄 License
+## License
 
 This project is for educational purposes only. Not for commercial use.
 
 ---
 
 <p align="center">
-  Made with ❤️ in Vietnam 🇻🇳
+  Made with in Vietnam
 </p>

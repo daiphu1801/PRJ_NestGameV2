@@ -1,11 +1,11 @@
-# 📄 Tài liệu Định nghĩa Yêu cầu (Requirements Document - RD)
+# Tài liệu Định nghĩa Yêu cầu (Requirements Document - RD)
 ## Dự án: NestGame v2 - Arcade Hub & Cloud Emulator Platform (Modular Monolith)
 
 Tài liệu **RD (Requirements Document)** này định nghĩa các nền tảng lý thuyết cốt lõi, môi trường phát triển, thiết kế cấu trúc codebase ban đầu, và đặc tả chi tiết các yêu cầu chức năng cho dự án **NestGame v2** hướng theo kiến trúc **Modular Monolith** (Đơn khối phân mô-đun). Đây là bước khởi đầu trong quy trình phát triển chuẩn: **RD (Requirements Document) -> BD (Basic Design) -> Prototype -> DD (Detailed Design)**.
 
 ---
 
-## 📚 1. Lý thuyết Nền tảng Cốt lõi (Core Foundational Theories)
+## 1. Lý thuyết Nền tảng Cốt lõi (Core Foundational Theories)
 
 Để hệ thống v2 đạt hiệu năng cao, bảo mật tốt và dễ bảo trì, chúng ta cần làm rõ và tuân thủ các nguyên lý công nghệ sau:
 
@@ -27,7 +27,8 @@ DDD giúp giải quyết sự phức tạp của nghiệp vụ bằng cách phâ
   3. **Infrastructure Layer (Adapters):** Thực thi các interface của tầng Domain/Application (như JPA Entities, Spring Data Repositories, kết nối S3/MinIO, cấu hình Security).
   4. **Presentation Layer:** Điểm tiếp nhận request đầu tiên (REST Controllers, WebSockets endpoints).
 
-### C. Java 21 & Virtual Threads (Luồng ảo)
+### C. Java 21, Spring Boot 4 & Virtual Threads (Luồng ảo)
+* **Nền tảng đã chốt:** **JDK 21 (LTS)** + **Spring Boot 4.0** (chạy trên Spring Framework 7, Jakarta EE 11, Spring Security 7). Spring Boot 4 lấy JDK 17 làm mức tối thiểu; dự án chọn 21 để dùng Virtual Threads ổn định (GA từ Java 21) và có sẵn record pattern / pattern matching for switch cho tầng Domain.
 * **Virtual Threads (Project Loom):** Khác với Platform Threads ánh xạ 1-1 với luồng hệ điều hành (OS Thread) rất tốn tài nguyên (1MB/thread), Virtual Threads là các luồng cực nhẹ do JVM quản lý (chỉ tốn vài KB bộ nhớ).
 * **Cơ chế hoạt động:** Khi một luồng ảo thực hiện chặn I/O (ví dụ: truy vấn PostgreSQL hoặc upload file lên S3), JVM sẽ nhấc luồng ảo đó ra khỏi OS thread (carrier thread) và gán luồng ảo khác vào xử lý. Nhờ đó, hệ thống đơn khối có thể xử lý hàng chục nghìn request đồng thời với tài nguyên tối thiểu.
 

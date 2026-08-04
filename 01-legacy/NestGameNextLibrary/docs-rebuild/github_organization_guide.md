@@ -1,10 +1,10 @@
-# 🐙 Hướng dẫn Tổ chức GitHub & Triển khai Git Submodules (NestGame v2)
+# Hướng dẫn Tổ chức GitHub & Triển khai Git Submodules (NestGame v2)
 
 Tài liệu này hướng dẫn chi tiết cách cấu hình, khởi tạo và vận hành cấu trúc Git phân rã. Trong mô hình này, các tài liệu thiết kế (**RD, BD, DD**) được tổ chức chi tiết thành các thư mục chuyên biệt trực thuộc **Repository cha `PRJ_NestGameV2`**, chỉ có **`coding-space`** và **`legacy_sot`** được cấu hình dưới dạng **Git Submodules**.
 
 ---
 
-## 📐 1. Sơ đồ cấu trúc Repository
+## 1. Sơ đồ cấu trúc Repository
 
 Hệ thống được tổ chức chi tiết tại Local như sau:
 
@@ -46,7 +46,7 @@ PRJ_NestGameV2/ (Repo cha trên GitHub - Chứa docs chi tiết và cấu hình 
 
 ---
 
-## 🛠️ 2. Các bước khởi tạo & Cấu hình
+## 2. Các bước khởi tạo & Cấu hình
 
 ### Bước 1: Tạo các Repository trên GitHub
 Tạo 3 repository riêng biệt trên GitHub:
@@ -84,7 +84,7 @@ git push origin main
 
 ---
 
-## 🔄 3. Quy trình làm việc hàng ngày (Daily Workflow)
+## 3. Quy trình làm việc hàng ngày (Daily Workflow)
 
 ### A. Đồng bộ dự án về máy mới
 ```bash
@@ -121,7 +121,7 @@ git push origin main
 
 ---
 
-## 💡 4. Cấu hình tự động hóa nhánh cho Submodule
+## 4. Cấu hình tự động hóa nhánh cho Submodule
 
 Chạy các lệnh sau tại repo cha để cấu hình submodule luôn theo dõi nhánh `main` khi đồng bộ:
 

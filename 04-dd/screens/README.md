@@ -1,4 +1,4 @@
-# 🧩 04-dd/screens — Thiết kế chi tiết theo màn hình
+# 04-dd/screens — Thiết kế chi tiết theo màn hình
 
 Thư mục này giữ **trục màn hình** của Detail Design. `api/`, `logic/`, `validation/`, `jobs/` giữ
 **trục Bounded Context** (backend).
@@ -8,14 +8,14 @@ trong `05-coding/frontend/src/`.
 
 ---
 
-## 🚧 Luật phân chia
+## Luật phân chia
 
 | Nội dung | Viết ở | KHÔNG viết ở |
 | :--- | :--- | :--- |
-| Hợp đồng endpoint: request/response/error code/status | `04-dd/api/<module>.md` | ❌ screens |
-| Logic nghiệp vụ backend, transaction, lock, event | `04-dd/logic/<module>.md` | ❌ screens |
-| Validate phía server | `04-dd/validation/<module>.md` | ❌ screens |
-| Job định kỳ, bất đồng bộ | `04-dd/jobs/<module>.md` | ❌ screens |
+| Hợp đồng endpoint: request/response/error code/status | `04-dd/api/<module>.md` | screens |
+| Logic nghiệp vụ backend, transaction, lock, event | `04-dd/logic/<module>.md` | screens |
+| Validate phía server | `04-dd/validation/<module>.md` | screens |
+| Job định kỳ, bất đồng bộ | `04-dd/jobs/<module>.md` | screens |
 | Bản đồ slice FSD của màn | **`04-dd/screens/`** | — |
 | Props/event của từng component | **`04-dd/screens/`** | — |
 | Validate phía client (zod schema của form) | **`04-dd/screens/`** — nhưng **rule phải khớp** `validation/` | — |
@@ -67,7 +67,7 @@ Route file: `app/[locale]/login/page.tsx`
 
 ## 3. Validate phía client
 | Trường | Rule zod | Thông báo (i18n key) | Khớp `validation/<module>.md` |
-| email | `z.string().email()` | `features.login.errors.email` | ✅ §2.1 |
+| email | `z.string().email()` | `features.login.errors.email` | §2.1 |
 
 ## 4. Trạng thái
 | Trạng thái | Điều kiện | UI |

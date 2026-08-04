@@ -1,4 +1,4 @@
-# 🖼️ 03-bd/screens — Thiết kế cơ bản theo màn hình
+# 03-bd/screens — Thiết kế cơ bản theo màn hình
 
 Thư mục này giữ **trục màn hình** của Basic Design. Các thư mục còn lại của `03-bd/`
 (`architecture/`, `database/`, `security/`, `storage/`) giữ **trục Bounded Context**.
@@ -20,15 +20,15 @@ Nên: thiết kế backend theo BC, thiết kế màn hình theo màn.
 
 ---
 
-## 🚧 Luật phân chia (đọc trước khi viết một chữ)
+## Luật phân chia (đọc trước khi viết một chữ)
 
 | Nội dung | Viết ở | KHÔNG viết ở |
 | :--- | :--- | :--- |
-| Bảng, cột, index, migration | `03-bd/database/` | ❌ screens |
-| Cơ chế xác thực, RBAC, OWASP | `03-bd/security/` | ❌ screens |
-| Giao tiếp giữa module, event, outbox | `03-bd/architecture/` | ❌ screens |
-| Bucket, presigned URL, retention | `03-bd/storage/` | ❌ screens |
-| Hợp đồng endpoint (request/response/lỗi) | `04-dd/api/<module>.md` | ❌ screens |
+| Bảng, cột, index, migration | `03-bd/database/` | screens |
+| Cơ chế xác thực, RBAC, OWASP | `03-bd/security/` | screens |
+| Giao tiếp giữa module, event, outbox | `03-bd/architecture/` | screens |
+| Bucket, presigned URL, retention | `03-bd/storage/` | screens |
+| Hợp đồng endpoint (request/response/lỗi) | `04-dd/api/<module>.md` | screens |
 | Vùng layout, cây component, state của màn | **`03-bd/screens/`** | — |
 | Màn này *tiêu thụ* endpoint nào | **`03-bd/screens/`** (chỉ liệt kê + link) | — |
 | Điều hướng giữa các màn | **`03-bd/screens/`** | — |

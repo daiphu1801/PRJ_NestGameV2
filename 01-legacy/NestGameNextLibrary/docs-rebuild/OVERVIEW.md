@@ -1,4 +1,4 @@
-# 📖 TỔNG QUAN DỰ ÁN NESTGAME v2 (ARCADE HUB)
+# TỔNG QUAN DỰ ÁN NESTGAME v2 (ARCADE HUB)
 
 Tài liệu này cung cấp cái nhìn toàn cảnh, tóm tắt các trụ cột công nghệ, kiến trúc và quyết định kỹ thuật cốt lõi của dự án **NestGame v2**. Đây là điểm bắt đầu (entry point) lý tưởng cho lập trình viên và kiến trúc sư để hiểu nhanh về hệ thống trước khi đi sâu vào chi tiết ở tài liệu yêu cầu (RD) và thiết kế cơ bản (BD).
 
@@ -9,7 +9,7 @@ Tài liệu này cung cấp cái nhìn toàn cảnh, tóm tắt các trụ cột
 
 ---
 
-## 🎯 1. Tầm nhìn & Mục tiêu Dự án
+## 1. Tầm nhìn & Mục tiêu Dự án
 
 NestGame v2 là nền tảng **Retro Gaming Hub** chạy trên Web, cho phép người dùng trải nghiệm lại các tựa game huyền thoại (NES, SNES, GBA, J2ME...) trực tiếp trên trình duyệt mà không cần cài đặt.
 
@@ -21,7 +21,7 @@ Hệ thống được thiết kế để giải quyết triệt để các thác
 
 ---
 
-## 🏗️ 2. Bản đồ Công nghệ & Hạ tầng (Tech Stack)
+## 2. Bản đồ Công nghệ & Hạ tầng (Tech Stack)
 
 Hệ thống được xây dựng trên sự kết hợp giữa các công nghệ hiện đại và tối ưu nhất hiện nay:
 
@@ -44,7 +44,7 @@ Hệ thống được xây dựng trên sự kết hợp giữa các công ngh�
 
 ---
 
-## 📂 3. Cấu trúc Monorepo Workspace
+## 3. Cấu trúc Monorepo Workspace
 
 Mã nguồn dự án được tổ chức tập trung để dễ dàng chia sẻ tài liệu, cấu hình và triển khai CI/CD:
 
@@ -53,7 +53,7 @@ NestGameNextLibrary/
 │
 ├── .agent/                             # Cấu hình AI Assistant và Skills
 ├── docs-rebuild/                       # Tài liệu đặc tả kỹ thuật dự án
-│   ├── OVERVIEW.md                     # ⬅️ Bạn đang ở đây (Tổng quan dự án)
+│   ├── OVERVIEW.md                     # Bạn đang ở đây (Tổng quan dự án)
 │   ├── RD.md                           # Tài liệu Yêu cầu Kỹ thuật (Requirements Document)
 │   ├── BD.md                           # Thiết kế Cơ bản & Cơ sở dữ liệu (Basic Design)
 │   └── rebuild_plan.md                 # Kế hoạch & Lộ trình tái cấu trúc chi tiết
@@ -82,27 +82,27 @@ NestGameNextLibrary/
 
 ---
 
-## 💡 4. Các Quyết định Thiết kế Kỹ thuật Trọng tâm
+## 4. Các Quyết định Thiết kế Kỹ thuật Trọng tâm
 
-### 🛡️ A. Cơ chế Xác thực & Phân quyền Ma trận (RBAC - Role-Function-Action)
+### A. Cơ chế Xác thực & Phân quyền Ma trận (RBAC - Role-Function-Action)
 Hệ thống không sử dụng quyền hạn dạng chuỗi đơn giản. Thay vào đó, áp dụng mô hình phân quyền ma trận 3 lớp:
 * **Role (Vai trò):** Gán cho người dùng (ví dụ: `ROLE_ADMIN`, `ROLE_MEMBER`).
 * **Function (Chức năng):** Tài nguyên hoặc module nghiệp vụ cần truy cập (ví dụ: `GAME_CATALOG`, `USER_MANAGEMENT`).
 * **Action (Hành động):** Hành vi thao tác trên tài nguyên đó (ví dụ: `CREATE`, `READ`, `UPDATE`, `DELETE`).
 * **Double Token Security:** Access Token lưu ở bộ nhớ RAM Client (tránh XSS), Refresh Token lưu ở Cookie Http-Only SameSite=Strict (chống CSRF).
 
-### ⚡ B. Loose Coupling trong Modular Monolith
+### B. Loose Coupling trong Modular Monolith
 * **Database độc lập:** Mỗi module backend sở hữu một schema PostgreSQL riêng biệt. Không sử dụng Foreign Key liên kết vật lý xuyên schema. Toàn bộ mối liên kết được tham chiếu logic thông qua trường mã định danh `UUID`.
 * **Giao tiếp qua Application Events:** Thay vì gọi trực tiếp method của class khác module, hệ thống sử dụng cơ chế `ApplicationEventPublisher` của Spring. Ví dụ: khi người dùng chơi game, module Interaction phát ra `GamePlayedEvent`, module Catalog sẽ lắng nghe bất đồng bộ để tăng lượt chơi của game mà không gây khóa giao dịch (transaction lock).
 
-### 🚀 C. Tối ưu Hiệu năng & UI/UX trên Frontend
+### C. Tối ưu Hiệu năng & UI/UX trên Frontend
 * **Feature-Sliced Design (FSD) & Anti-Corruption Layer (ACL):** Cấu trúc frontend được phân chia rạch ròi. Dữ liệu từ API Backend luôn đi qua lớp **Data Mapper** để bảo vệ domain model trước thay đổi của API.
 * **Web Worker xử lý Save State:** Tránh nghẽn UI thread bằng cách đưa tiến trình nén/giải nén file Save State nhị phân nặng hàng MB vào luồng Web Worker chạy nền.
 * **Widget-level Isolation:** Bọc các thành phần bằng `ErrorBoundary` và `Suspense`. Nếu phần bình luận hoặc chat room lỗi, người chơi vẫn có thể chơi game bình thường mà không bị sập trang.
 
 ---
 
-## 🗺️ 5. Lộ trình Triển khai (Rebuild Roadmap)
+## 5. Lộ trình Triển khai (Rebuild Roadmap)
 
 Lộ trình phát triển được chia làm 5 giai đoạn chính nhằm giảm thiểu rủi ro tích hợp:
 
@@ -111,7 +111,7 @@ graph TD
     classDef done fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#f0fdf4;
     classDef active fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#eff6ff;
     classDef phase fill:#11111b,stroke:#313244,stroke-width:1px,color:#cdd6f4;
-    
+
     P0("<b>Giai đoạn 0: Thiết kế & Tài liệu (Hoàn thành)</b><br>Xây dựng tài liệu thiết kế RD, BD, System Design,<br>Kế hoạch Tái cấu trúc & Cấu hình AI Assistant"):::done
     P1("<b>Giai đoạn 1: Khởi tạo & Hạ tầng (5 ngày)</b><br>Cài đặt cấu trúc Monorepo & chạy Docker<br>(PostgreSQL, Redis, MinIO)"):::active
     P2("<b>Giai đoạn 2: Nghiệp vụ Lõi (10 ngày)</b><br>Xây dựng Module IAM (Double Token, RBAC)<br>& Module Catalog (Quản lý ROM Game)"):::phase
@@ -124,7 +124,7 @@ graph TD
 
 ---
 
-## 📚 6. Chỉ mục Tài liệu liên quan
+## 6. Chỉ mục Tài liệu liên quan
 
 Để tìm hiểu chi tiết hơn về từng phần kỹ thuật, hãy tham khảo các tài liệu chuyên biệt sau:
 

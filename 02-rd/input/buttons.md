@@ -1,4 +1,4 @@
-# ⚡ Nút Bấm Hiệu Ứng Neon (Neon Buttons Presets)
+# Nút Bấm Hiệu Ứng Neon (Neon Buttons Presets)
 
 Tài liệu này chứa mã nguồn Tailwind CSS mẫu cho các nút bấm hành động có hiệu ứng phát sáng Neon.
 

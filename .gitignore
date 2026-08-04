@@ -9,6 +9,8 @@ CLAUDE.md
 .gemini/
 .nexa/
 .gitnexus/
+.mcp.json
+mcp.json
 .husky/
 .githooks/
 coding-rules/
@@ -27,6 +29,7 @@ scripts/
 .settings/
 .factorypath
 .eclipse/
+plans/
 
 # --- Operating System Files ---
 .DS_Store

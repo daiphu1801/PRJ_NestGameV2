@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;500;700;900&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0}
+body{background:#eef0f8;font-family:"Outfit",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#7C3AED;text-decoration:none}
+a:hover{color:#4c1d95}
+input,select{font-family:inherit}
+input::placeholder{color:rgba(25,22,52,.4)}
+@keyframes lg-b1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-50px) scale(1.12)}}
+@keyframes lg-b2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-56px,54px) scale(1.14)}}
+@keyframes lg-b3{0%,100%{transform:translate(0,0) scale(1.04)}50%{transform:translate(40px,40px) scale(.94)}}
+@keyframes lg-sheen{0%{transform:translateX(-50%) skewX(-14deg);opacity:0}20%{opacity:1}100%{transform:translateX(420%) skewX(-14deg);opacity:0}}
+@keyframes lg-pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;box-sizing:border-box;overflow:hidden;background:radial-gradient(125% 95% at 10% 4%,#ffffff 0%,#f4f4fc 44%,#eceafa 100%);display:flex">
+
+  <div style="position:absolute;top:-220px;left:-160px;width:720px;height:720px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(167,139,250,.4),rgba(167,139,250,0) 66%);filter:blur(40px);animation:lg-b1 28s ease-in-out infinite"></div>
+  <div style="position:absolute;bottom:-280px;right:-160px;width:760px;height:760px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(251,113,133,.24),rgba(251,113,133,0) 68%);filter:blur(44px);animation:lg-b2 34s ease-in-out infinite"></div>
+  <div style="position:absolute;top:30%;left:44%;width:560px;height:560px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(125,211,252,.26),rgba(125,211,252,0) 68%);filter:blur(42px);animation:lg-b3 24s ease-in-out infinite"></div>
+
+  <div style="position:relative;display:flex;gap:18px;width:100%;max-width:1560px;min-width:1320px;margin:0 auto;padding:22px 26px;box-sizing:border-box">
+
+    <aside style="position:relative;flex-shrink:0;width:244px;display:flex;flex-direction:column;gap:16px;padding:20px 16px;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.46));backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 32px 62px -30px rgba(45,32,86,.32)">
+      <a href="NestGame Home Liquid Glass.dc.html" style="display:flex;align-items:center;gap:12px;padding:6px 8px 2px">
+        <div style="width:38px;height:38px;border-radius:13px;flex-shrink:0;background:linear-gradient(145deg,#A78BFA,#6D28D9);border:1px solid rgba(255,255,255,.6);box-shadow:inset 1px 1px 1px rgba(255,255,255,.6),0 10px 20px -8px rgba(124,58,237,.55);display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:10px;color:#fff">N</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <span style="font-family:'Press Start 2P',monospace;font-size:11px;letter-spacing:.04em;color:#191634">NEST<span style="color:#7C3AED">GAME</span></span>
+          <span style="font-family:'Orbitron',sans-serif;font-size:7.5px;letter-spacing:.22em;color:#5c5a78;text-transform:uppercase">Control Center</span>
+        </div>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:14px;background:rgba(244,63,94,.09);border:1px solid rgba(244,63,94,.24)">
+        <span style="width:7px;height:7px;border-radius:50%;flex-shrink:0;background:#F43F5E;box-shadow:0 0 8px rgba(244,63,94,.8);animation:lg-pulse 2.4s ease-in-out infinite"></span>
+        <span style="font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;color:#B91C1C">SECURE ROUTE</span>
+      </div>
+
+      <nav style="display:flex;flex-direction:column;gap:4px">
+        <sc-for list="{{ menu }}" as="m" hint-placeholder-count="6">
+          <button onClick="{{ m.onClick }}" style="{{ m.style }}">
+            <span style="{{ m.dotStyle }}"></span>
+            <span style="flex:1;text-align:left">{{ m.label }}</span>
+            <span style="{{ m.badgeStyle }}">{{ m.badge }}</span>
+          </button>
+        </sc-for>
+      </nav>
+
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding:15px;border-radius:20px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1)">
+        <span style="font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6a6788">Tình trạng hệ thống</span>
+        <sc-for list="{{ health }}" as="h" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#3d3a5c">
+              <span>{{ h.label }}</span>
+              <span style="font-family:'Orbitron',sans-serif;font-weight:700;color:#191634">{{ h.value }}</span>
+            </div>
+            <div style="height:5px;border-radius:99px;background:rgba(45,32,86,.09);overflow:hidden">
+              <div style="{{ h.barStyle }}"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1);cursor:pointer;transition:all .22s" style-hover="background:#fff">
+        <div style="width:30px;height:30px;border-radius:50%;flex-shrink:0;background:linear-gradient(145deg,#fda4af,#E11D48);box-shadow:inset 1px 1px 2px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;color:#fff">PD</div>
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <span style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:#191634">phudai</span>
+          <span style="font-size:8.5px;letter-spacing:.1em;color:#B91C1C;font-family:'Orbitron',sans-serif;font-weight:700">ROLE_ADMIN</span>
+        </div>
+      </div>
+    </aside>
+
+    <main style="flex:1;min-width:0;display:flex;flex-direction:column;gap:18px">
+
+      <header style="display:flex;align-items:center;gap:18px;padding:13px 15px 13px 26px;border-radius:999px;background:linear-gradient(140deg,rgba(255,255,255,.86),rgba(255,255,255,.6));backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 22px 46px -22px rgba(45,32,86,.28)">
+        <div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+          <span style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900;letter-spacing:-.01em;color:#191634">{{ pageTitle }}</span>
+          <span style="font-size:11px;color:#5c5a78">{{ pageDesc }}</span>
+        </div>
+        <div style="position:relative;display:flex;align-items:center;flex:1;min-width:0;max-width:320px;margin-left:auto">
+          <span style="position:absolute;left:15px;display:flex;color:#6a6788;pointer-events:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+          <input value="{{ query }}" onInput="{{ onQuery }}" placeholder="Tìm user, game, log…" style="width:100%;box-sizing:border-box;padding:11px 15px 11px 37px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(45,32,86,.1);box-shadow:inset 0 1px 3px rgba(45,32,86,.07);color:#191634;font-size:13px;outline:none;transition:all .22s" style-focus="border-color:rgba(124,58,237,.45);background:#fff">
+        </div>
+        <button style="display:flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:linear-gradient(150deg,#8B5CF6,#6D28D9);color:#fff;font-family:'Orbitron',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;cursor:pointer;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 14px 30px -12px rgba(124,58,237,.6);transition:all .22s" style-hover="transform:translateY(-1px);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 20px 38px -12px rgba(124,58,237,.7)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>THÊM GAME</button>
+        <button title="Xuất báo cáo" style="width:38px;height:38px;flex-shrink:0;border-radius:50%;border:1px solid rgba(45,32,86,.1);background:rgba(255,255,255,.72);box-shadow:inset 1px 1px 0 rgba(255,255,255,1);color:#3d3a5c;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .22s" style-hover="border-color:rgba(124,58,237,.4);color:#7C3AED"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg></button>
+      </header>
+
+      <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+            <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+              <div style="position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:22px 24px;border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,255,255,.62));border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 28px 56px -30px rgba(45,32,86,.3)">
+                <span style="position:relative;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#6a6788">{{ k.label }}</span>
+                <span style="position:relative;font-family:'Orbitron',sans-serif;font-size:34px;font-weight:900;letter-spacing:-.02em;color:#191634">{{ k.value }}</span>
+                <div style="position:relative;display:flex;align-items:center;gap:8px">
+                  <span style="{{ k.deltaStyle }}">{{ k.delta }}</span>
+                  <span style="font-size:10.5px;color:#6a6788">{{ k.sub }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+            <div style="display:flex;flex-direction:column;gap:22px;padding:24px 26px 20px;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.44));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 32px 62px -30px rgba(45,32,86,.32)">
+              <div style="display:flex;align-items:baseline;justify-content:space-between">
+                <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#191634">Lượt chơi 14 ngày</h2>
+                <div style="display:flex;align-items:center;gap:14px;font-size:10.5px;color:#6a6788">
+                  <span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:3px;background:linear-gradient(145deg,#A78BFA,#6D28D9)"></span>Phiên chơi</span>
+                  <span style="display:flex;align-items:center;gap:6px"><span style="width:9px;height:9px;border-radius:3px;background:rgba(244,63,94,.5)"></span>User mới</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:10px;height:194px">
+                <sc-for list="{{ chart }}" as="c" hint-placeholder-count="14">
+                  <div style="flex:1;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer" style-hover="opacity:.82">
+                    <div style="width:100%;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:3px">
+                      <div style="{{ c.aStyle }}"></div>
+                      <div style="{{ c.bStyle }}"></div>
+                    </div>
+                    <span style="font-size:9px;color:#6a6788;font-family:'Orbitron',sans-serif">{{ c.day }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;overflow:hidden;padding-bottom:14px;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.44));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 32px 62px -30px rgba(45,32,86,.32)">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;padding:24px 26px 12px">
+                <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#191634">Game top lượt chơi</h2>
+                <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6a6788">tuần này</span>
+              </div>
+              <sc-for list="{{ topGames }}" as="g" hint-placeholder-count="5">
+                <div style="display:flex;align-items:center;gap:14px;padding:10px 26px;border-top:1px solid rgba(45,32,86,.08);cursor:pointer;transition:background .22s" style-hover="background:rgba(255,255,255,.8)">
+                  <span style="{{ g.rankStyle }}">{{ g.rank }}</span>
+                  <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0">
+                    <span style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:500;color:#191634;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ g.name }}</span>
+                    <span style="font-size:10px;color:#6a6788">{{ g.system }}</span>
+                  </div>
+                  <span style="font-size:11.5px;color:#5c5a78">{{ g.plays }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <div style="display:flex;flex-direction:column;overflow:hidden;padding-bottom:14px;border-radius:28px;background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.44));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 28px 56px -30px rgba(45,32,86,.3)">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;padding:22px 26px 12px">
+                <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#191634">Cần xử lý</h2>
+                <span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6a6788">hàng chờ</span>
+              </div>
+              <sc-for list="{{ queue }}" as="q" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:14px;padding:11px 26px;border-top:1px solid rgba(45,32,86,.08)">
+                  <span style="{{ q.tagStyle }}">{{ q.tag }}</span>
+                  <span style="flex:1;font-size:12.5px;color:#3d3a5c;min-width:0">{{ q.text }}</span>
+                  <button onClick="{{ q.onClick }}" style="padding:7px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.85);box-shadow:inset 1px 1px 0 rgba(255,255,255,1);font-family:'Orbitron',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#4c1d95;cursor:pointer;transition:all .22s" style-hover="background:#fff;color:#7C3AED">XEM</button>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:flex;flex-direction:column;overflow:hidden;padding-bottom:14px;border-radius:28px;background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.44));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 28px 56px -30px rgba(45,32,86,.3)">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;padding:22px 26px 12px">
+                <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#191634">Hoạt động admin gần đây</h2>
+                <button onClick="{{ goLogs }}" style="border:none;background:none;padding:0;font-size:10.5px;letter-spacing:.06em;color:#7C3AED;cursor:pointer;font-family:inherit">Nhật ký</button>
+              </div>
+              <sc-for list="{{ logsShort }}" as="l" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:12px;padding:11px 26px;border-top:1px solid rgba(45,32,86,.08)">
+                  <span style="{{ l.actionStyle }}">{{ l.action }}</span>
+                  <span style="flex:1;font-size:12px;color:#3d3a5c;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.summary }}</span>
+                  <span style="font-size:10.5px;color:#6a6788;font-family:'Orbitron',sans-serif">{{ l.ago }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isUsers }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;overflow:hidden;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.44));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 32px 62px -30px rgba(45,32,86,.32)">
+          <div style="display:flex;align-items:center;gap:10px;padding:20px 26px 16px">
+            <h2 style="margin:0;flex:1;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#191634">Quản lý người dùng</h2>
+            <sc-for list="{{ userFilters }}" as="f" hint-placeholder-count="3">
+              <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:2.2fr 1.4fr 1fr .9fr .9fr 1.5fr;gap:12px;padding:11px 26px;background:rgba(255,255,255,.5);border-top:1px solid rgba(45,32,86,.08);border-bottom:1px solid rgba(45,32,86,.08);font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6a6788">
+            <span>Người dùng</span><span>Email</span><span>Vai trò</span><span>Giờ chơi</span><span>Trạng thái</span><span style="text-align:right">Hành động</span>
+          </div>
+          <sc-for list="{{ users }}" as="u" hint-placeholder-count="8">
+            <div style="display:grid;grid-template-columns:2.2fr 1.4fr 1fr .9fr .9fr 1.5fr;gap:12px;align-items:center;padding:12px 26px;border-bottom:1px solid rgba(45,32,86,.06);transition:background .22s" style-hover="background:rgba(255,255,255,.78)">
+              <div style="display:flex;align-items:center;gap:12px;min-width:0">
+                <div style="{{ u.avatarStyle }}">{{ u.initials }}</div>
+                <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+                  <span style="font-family:'Orbitron',sans-serif;font-size:12.5px;font-weight:500;color:#191634">{{ u.name }}</span>
+                  <span style="font-size:10px;color:#6a6788">ID #{{ u.id }} · {{ u.joined }}</span>
+                </div>
+              </div>
+              <span style="font-size:11.5px;color:#5c5a78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ u.email }}</span>
+              <span style="{{ u.roleStyle }}">{{ u.role }}</span>
+              <span style="font-size:12px;color:#3d3a5c;font-family:'Orbitron',sans-serif">{{ u.hours }}</span>
+              <span style="{{ u.statusStyle }}">{{ u.status }}</span>
+              <div style="display:flex;justify-content:flex-end;gap:8px">
+                <button onClick="{{ u.onRole }}" style="padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.85);box-shadow:inset 1px 1px 0 rgba(255,255,255,1);font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;color:#4c1d95;cursor:pointer;transition:all .22s" style-hover="background:#fff;color:#7C3AED">ĐỔI ROLE</button>
+                <button onClick="{{ u.onBan }}" style="{{ u.banStyle }}">{{ u.banLabel }}</button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 26px">
+            <span style="font-size:11px;color:#6a6788">Hiển thị 8 / 12.480 người dùng</span>
+            <div style="display:flex;gap:7px">
+              <sc-for list="{{ pages }}" as="p" hint-placeholder-count="4">
+                <button style="{{ p.style }}">{{ p.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isGames }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;overflow:hidden;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.44));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 32px 62px -30px rgba(45,32,86,.32)">
+          <div style="display:flex;align-items:center;gap:10px;padding:20px 26px 16px">
+            <h2 style="margin:0;flex:1;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#191634">Quản lý game &amp; ROMs</h2>
+            <span style="font-size:11px;color:#6a6788">834 game · 41.2 GB ROM</span>
+          </div>
+          <div style="display:grid;grid-template-columns:2.4fr 1fr 1.2fr 1fr 1fr 1.4fr;gap:12px;padding:11px 26px;background:rgba(255,255,255,.5);border-top:1px solid rgba(45,32,86,.08);border-bottom:1px solid rgba(45,32,86,.08);font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6a6788">
+            <span>Game</span><span>Hệ máy</span><span>ROM</span><span>Lượt chơi</span><span>Nổi bật</span><span style="text-align:right">Hành động</span>
+          </div>
+          <sc-for list="{{ games }}" as="g" hint-placeholder-count="7">
+            <div style="display:grid;grid-template-columns:2.4fr 1fr 1.2fr 1fr 1fr 1.4fr;gap:12px;align-items:center;padding:12px 26px;border-bottom:1px solid rgba(45,32,86,.06);transition:background .22s" style-hover="background:rgba(255,255,255,.78)">
+              <div style="display:flex;align-items:center;gap:13px;min-width:0">
+                <div style="width:52px;height:40px;flex-shrink:0;border-radius:11px;background:repeating-linear-gradient(45deg,#e6e3f5 0 6px,#eeecfa 6px 12px);border:1px solid rgba(255,255,255,.9)"></div>
+                <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+                  <span style="font-family:'Orbitron',sans-serif;font-size:12.5px;font-weight:500;color:#191634;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ g.name }}</span>
+                  <span style="font-size:10px;color:#6a6788">{{ g.genre }} · {{ g.year }}</span>
+                </div>
+              </div>
+              <span style="{{ g.sysStyle }}">{{ g.system }}</span>
+              <span style="font-size:11.5px;color:#5c5a78;font-family:'Orbitron',sans-serif">{{ g.rom }}</span>
+              <span style="font-size:12px;color:#3d3a5c;font-family:'Orbitron',sans-serif">{{ g.plays }}</span>
+              <button onClick="{{ g.onFeature }}" style="{{ g.switchStyle }}"><span style="{{ g.knobStyle }}"></span></button>
+              <div style="display:flex;justify-content:flex-end;gap:8px">
+                <button style="padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.85);box-shadow:inset 1px 1px 0 rgba(255,255,255,1);font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;color:#4c1d95;cursor:pointer;transition:all .22s" style-hover="background:#fff;color:#7C3AED">SỬA</button>
+                <button style="padding:7px 12px;border-radius:10px;border:1px solid rgba(244,63,94,.28);background:rgba(244,63,94,.1);font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;color:#B91C1C;cursor:pointer;transition:all .22s" style-hover="background:rgba(244,63,94,.18)">XÓA</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isMod }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start">
+          <sc-for list="{{ comments }}" as="c" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:14px;padding:22px 24px;border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,255,255,.62));border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 28px 56px -30px rgba(45,32,86,.3)">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div style="{{ c.avatarStyle }}">{{ c.initials }}</div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0">
+                  <span style="font-family:'Orbitron',sans-serif;font-size:12.5px;font-weight:500;color:#191634">{{ c.user }}</span>
+                  <span style="font-size:10px;color:#6a6788">{{ c.game }} · {{ c.ago }}</span>
+                </div>
+                <span style="{{ c.flagStyle }}">{{ c.flag }}</span>
+              </div>
+              <p style="margin:0;font-size:13px;line-height:1.7;color:#3d3a5c;text-wrap:pretty">{{ c.text }}</p>
+              <div style="display:flex;gap:9px">
+                <button onClick="{{ c.onOk }}" style="flex:1;padding:11px;border-radius:13px;border:1px solid rgba(255,255,255,.5);background:linear-gradient(150deg,#8B5CF6,#6D28D9);color:#fff;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;cursor:pointer;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 12px 26px -12px rgba(124,58,237,.6);transition:all .22s" style-hover="transform:translateY(-1px)">DUYỆT</button>
+                <button onClick="{{ c.onNo }}" style="flex:1;padding:11px;border-radius:13px;border:1px solid rgba(244,63,94,.3);background:rgba(244,63,94,.1);color:#B91C1C;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:all .22s" style-hover="background:rgba(244,63,94,.2)">XÓA &amp; CẢNH BÁO</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isRbac }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:22px;padding:24px 26px 26px;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.44));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 32px 62px -30px rgba(45,32,86,.32)">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+              <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#191634">Ma trận phân quyền</h2>
+              <span style="font-size:11.5px;color:#5c5a78">Mỗi thay đổi được ghi ngay vào Audit Logs</span>
+            </div>
+            <div style="display:flex;gap:3px;padding:4px;border-radius:999px;background:rgba(238,239,250,.85);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 2px rgba(45,32,86,.07)">
+              <sc-for list="{{ roleTabs }}" as="r" hint-placeholder-count="2">
+                <button onClick="{{ r.onClick }}" style="{{ r.style }}">{{ r.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.9fr repeat(4,1fr);gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(45,32,86,.09);font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6a6788">
+            <span>Chức năng</span><span style="text-align:center">Create</span><span style="text-align:center">Read</span><span style="text-align:center">Update</span><span style="text-align:center">Delete</span>
+          </div>
+          <sc-for list="{{ matrix }}" as="row" hint-placeholder-count="8">
+            <div style="display:grid;grid-template-columns:1.9fr repeat(4,1fr);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(45,32,86,.06)">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;color:#191634">{{ row.fn }}</span>
+                <span style="font-size:10.5px;color:#6a6788">{{ row.desc }}</span>
+              </div>
+              <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="4">
+                <div style="display:flex;justify-content:center">
+                  <button onClick="{{ cell.onClick }}" title="{{ cell.title }}" style="{{ cell.style }}"><span style="{{ cell.knobStyle }}"></span></button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isLogs }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;overflow:hidden;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.44));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 rgba(255,255,255,1),0 32px 62px -30px rgba(45,32,86,.32)">
+          <div style="display:flex;align-items:center;gap:10px;padding:20px 26px 16px">
+            <h2 style="margin:0;flex:1;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#191634">Nhật ký hệ thống</h2>
+            <sc-for list="{{ logFilters }}" as="f" hint-placeholder-count="5">
+              <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:1.2fr 1.4fr 1.2fr 1.6fr 1.1fr;gap:12px;padding:11px 26px;background:rgba(255,255,255,.5);border-top:1px solid rgba(45,32,86,.08);border-bottom:1px solid rgba(45,32,86,.08);font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6a6788">
+            <span>Thời gian</span><span>Admin</span><span>Hành động</span><span>Đối tượng</span><span style="text-align:right">IP</span>
+          </div>
+          <sc-for list="{{ logs }}" as="l" hint-placeholder-count="10">
+            <div style="display:grid;grid-template-columns:1.2fr 1.4fr 1.2fr 1.6fr 1.1fr;gap:12px;align-items:center;padding:12px 26px;border-bottom:1px solid rgba(45,32,86,.06);transition:background .22s" style-hover="background:rgba(255,255,255,.78)">
+              <span style="font-size:11.5px;color:#5c5a78;font-family:'Orbitron',sans-serif">{{ l.time }}</span>
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <div style="{{ l.avatarStyle }}">{{ l.initials }}</div>
+                <span style="font-family:'Orbitron',sans-serif;font-size:11.5px;font-weight:500;color:#191634">{{ l.admin }}</span>
+              </div>
+              <span style="{{ l.actionStyle }}">{{ l.action }}</span>
+              <span style="font-size:11.5px;color:#3d3a5c;font-family:'Orbitron',sans-serif">{{ l.target }}</span>
+              <span style="font-size:11px;color:#6a6788;text-align:right;font-family:'Orbitron',sans-serif">{{ l.ip }}</span>
+            </div>
+          </sc-for>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 26px">
+            <span style="font-size:11px;color:#6a6788">{{ logCount }}</span>
+            <div style="display:flex;gap:7px">
+              <sc-for list="{{ pages }}" as="p" hint-placeholder-count="4">
+                <button style="{{ p.style }}">{{ p.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1480,&quot;height&quot;:980},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E11D48&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#7C3AED&quot;,&quot;#0EA5E9&quot;,&quot;#E11D48&quot;,&quot;#059669&quot;],&quot;section&quot;:&quot;Chủ đề&quot;}}">
+class Component extends DCLogic {
+  state = {
+    tab: 'dash', role: 'ROLE_USER', query: '', userFilter: 'Tất cả', logFilter: 'Tất cả',
+    perms: {}, featured: { 'Pokemon Emerald': true, 'Super Mario Bros': true, 'Contra': true },
+    banned: {}, handled: {}
+  };
+
+  get accent() { return this.props.accent ?? '#7C3AED'; }
+
+  pill(on) {
+    return [
+      'padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap',
+      'border:1px solid ' + (on ? 'rgba(255,255,255,.95)' : 'rgba(45,32,86,.1)'),
+      'background:' + (on ? 'linear-gradient(150deg,#fff,rgba(255,255,255,.84))' : 'rgba(255,255,255,.55)'),
+      'box-shadow:' + (on ? 'inset 1px 1px 0 rgba(255,255,255,1),0 8px 20px -10px rgba(45,32,86,.32)' : 'inset 1px 1px 0 rgba(255,255,255,.9)'),
+      "font-family:'Orbitron',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.1em",
+      'color:' + (on ? '#4c1d95' : '#6a6788'),
+      'transition:all .22s'
+    ].join(';');
+  }
+
+  sw(on) {
+    return {
+      style: [
+        'position:relative;width:46px;height:25px;border-radius:999px;padding:0;cursor:pointer;flex-shrink:0',
+        'border:1px solid ' + (on ? 'rgba(255,255,255,.6)' : 'rgba(45,32,86,.12)'),
+        'background:' + (on ? 'linear-gradient(150deg,#A78BFA,#6D28D9)' : 'rgba(238,239,250,.9)'),
+        'box-shadow:' + (on
+          ? 'inset 0 1px 1px rgba(255,255,255,.5),0 8px 18px -8px rgba(124,58,237,.6)'
+          : 'inset 0 1px 3px rgba(45,32,86,.14)'),
+        'transition:all .24s'
+      ].join(';'),
+      knobStyle: [
+        'position:absolute;top:2px;width:19px;height:19px;border-radius:50%;display:block',
+        'left:' + (on ? '23px' : '3px'),
+        'background:' + (on ? '#fff' : 'rgba(255,255,255,.95)'),
+        'box-shadow:0 3px 8px -2px rgba(45,32,86,.4),inset 0 1px 1px rgba(255,255,255,1)',
+        'transition:left .24s cubic-bezier(.32,.72,0,1)'
+      ].join(';')
+    };
+  }
+
+  avatar(initials, tone) {
+    const g = tone === 'rose' ? '#fda4af,#E11D48' : tone === 'sky' ? '#a5d8fd,#0284C7' : '#c4b5fd,#8B5CF6';
+    return 'width:30px;height:30px;border-radius:50%;flex-shrink:0;background:linear-gradient(145deg,' + g + ');box-shadow:inset 1px 1px 2px rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-family:\'Orbitron\',sans-serif;font-size:10px;font-weight:700;color:#fff';
+  }
+
+  tag(text, tone) {
+    const map = {
+      rose: 'rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.3);color:#B91C1C',
+      violet: 'rgba(124,58,237,.11);border:1px solid rgba(124,58,237,.28);color:#5B21B6',
+      slate: 'rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95);color:#5c5a78',
+      green: 'rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#047857'
+    };
+    return 'display:inline-flex;align-items:center;justify-self:start;padding:5px 10px;border-radius:8px;background:' + map[tone] + ";font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;white-space:nowrap";
+  }
+
+  permKey(fn, act) { return this.state.role + '|' + fn + '|' + act; }
+
+  renderVals() {
+    const t = this.state.tab;
+    const titles = {
+      dash: ['Thống kê chung', 'Toàn cảnh hệ thống NestGame · cập nhật 2 phút trước'],
+      users: ['Quản lý người dùng', '12.480 tài khoản · 96 bị khoá'],
+      games: ['Quản lý game & ROMs', '834 game đã publish · 12 chờ duyệt ROM'],
+      mod: ['Kiểm duyệt bình luận', '18 bình luận bị báo cáo đang chờ xử lý'],
+      rbac: ['Cấu hình phân quyền', 'Role × Function × Action — cập nhật tức thời'],
+      logs: ['Nhật ký hệ thống', 'Audit log của mọi thao tác admin']
+    };
+
+    const menu = [
+      { id: 'dash', label: 'Thống kê chung', badge: '' },
+      { id: 'users', label: 'Người dùng', badge: '12.4k' },
+      { id: 'games', label: 'Game & ROMs', badge: '834' },
+      { id: 'mod', label: 'Kiểm duyệt', badge: '18' },
+      { id: 'rbac', label: 'Phân quyền', badge: '' },
+      { id: 'logs', label: 'Nhật ký', badge: '' }
+    ].map(m => {
+      const on = m.id === t;
+      return {
+        label: m.label, badge: m.badge,
+        onClick: () => this.setState({ tab: m.id }),
+        style: [
+          'display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:15px;cursor:pointer;width:100%;box-sizing:border-box',
+          'border:1px solid ' + (on ? 'rgba(255,255,255,.95)' : 'transparent'),
+          'background:' + (on ? 'linear-gradient(150deg,#fff,rgba(255,255,255,.8))' : 'transparent'),
+          'box-shadow:' + (on ? 'inset 1px 1px 0 rgba(255,255,255,1),0 10px 22px -12px rgba(45,32,86,.34)' : 'none'),
+          "font-family:'Orbitron',sans-serif;font-size:11px;font-weight:" + (on ? 700 : 400),
+          'letter-spacing:.05em;color:' + (on ? '#4c1d95' : '#5c5a78'),
+          'transition:all .22s'
+        ].join(';'),
+        dotStyle: 'width:6px;height:6px;border-radius:50%;flex-shrink:0;background:' + (on ? this.accent : 'rgba(45,32,86,.2)') + (on ? ';box-shadow:0 0 8px rgba(124,58,237,.7)' : ''),
+        badgeStyle: m.badge
+          ? 'flex-shrink:0;padding:3px 6px;border-radius:6px;line-height:1.1;background:rgba(238,239,250,.95);border:1px solid rgba(255,255,255,.95);font-family:"Press Start 2P",monospace;font-size:6.5px;color:' + (m.id === 'mod' ? '#B91C1C' : '#7C3AED')
+          : 'display:none'
+      };
+    });
+
+    const chartData = [42, 55, 38, 61, 72, 58, 80, 66, 91, 74, 88, 96, 82, 99];
+    const newUsers = [12, 18, 9, 20, 26, 15, 31, 22, 34, 19, 28, 37, 24, 41];
+
+    const users = [
+      { id: 1041, name: 'retro_king', email: 'retro@nest.io', role: 'ROLE_ADMIN', hours: '412h', joined: '02/2024', tone: 'rose' },
+      { id: 1108, name: 'phudai', email: 'phudai@nest.io', role: 'ROLE_ADMIN', hours: '388h', joined: '02/2024', tone: 'rose' },
+      { id: 1250, name: 'nes_ninja', email: 'ninja@gmail.com', role: 'ROLE_USER', hours: '311h', joined: '05/2024', tone: 'violet' },
+      { id: 1312, name: 'gba_mai', email: 'mai.tran@gmail.com', role: 'ROLE_USER', hours: '274h', joined: '07/2024', tone: 'sky' },
+      { id: 1408, name: 'pixel_hoa', email: 'hoa.ng@outlook.com', role: 'ROLE_USER', hours: '241h', joined: '09/2024', tone: 'violet' },
+      { id: 1522, name: 'spam_bot_77', email: 'x9f2@tempmail.co', role: 'ROLE_USER', hours: '3h', joined: '01/2026', tone: 'sky', ban: true },
+      { id: 1611, name: 'contra_duo', email: 'duo@nest.io', role: 'ROLE_USER', hours: '198h', joined: '11/2025', tone: 'violet' },
+      { id: 1702, name: 'save_slot_9', email: 'slot9@gmail.com', role: 'ROLE_USER', hours: '156h', joined: '01/2026', tone: 'sky' }
+    ].map(u => {
+      const banned = this.state.banned[u.id] ?? !!u.ban;
+      return Object.assign({}, u, {
+        initials: u.name.slice(0, 2).toUpperCase(),
+        avatarStyle: this.avatar(u.name, u.tone),
+        roleStyle: this.tag(u.role, u.role === 'ROLE_ADMIN' ? 'rose' : 'slate'),
+        status: banned ? 'BANNED' : 'ACTIVE',
+        statusStyle: this.tag(banned ? 'BANNED' : 'ACTIVE', banned ? 'rose' : 'green'),
+        banLabel: banned ? 'BỎ KHOÁ' : 'KHOÁ',
+        banStyle: banned
+          ? 'padding:7px 12px;border-radius:10px;border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.12);font-family:\'Orbitron\',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;color:#047857;cursor:pointer;transition:all .22s'
+          : 'padding:7px 12px;border-radius:10px;border:1px solid rgba(244,63,94,.28);background:rgba(244,63,94,.1);font-family:\'Orbitron\',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;color:#B91C1C;cursor:pointer;transition:all .22s',
+        onBan: () => this.setState(s => ({ banned: Object.assign({}, s.banned, { [u.id]: !banned }) })),
+        onRole: () => {}
+      });
+    });
+
+    const fnRows = [
+      { fn: 'USER_PROFILE', desc: 'Thông tin cá nhân, avatar, mật khẩu', user: [0, 1, 1, 0] },
+      { fn: 'USER_MANAGEMENT', desc: 'Ban / unban, đổi vai trò tài khoản', user: [0, 0, 0, 0] },
+      { fn: 'GAME_CATALOG', desc: 'Danh mục game, metadata, ROM upload', user: [0, 1, 0, 0] },
+      { fn: 'SAVE_STATE', desc: '5 save slot mỗi game, cloud sync', user: [1, 1, 1, 1] },
+      { fn: 'COMMENT', desc: 'Bình luận, trả lời, báo cáo nội dung', user: [1, 1, 1, 1] },
+      { fn: 'TOURNAMENT', desc: 'Giải đấu, sơ đồ nhánh, đăng ký', user: [0, 1, 0, 0] },
+      { fn: 'ADMIN_DASHBOARD', desc: 'Dashboard báo cáo toàn hệ thống', user: [0, 0, 0, 0] },
+      { fn: 'AUDIT_LOG', desc: 'Nhật ký hoạt động của admin', user: [0, 0, 0, 0] }
+    ];
+    const acts = ['CREATE', 'READ', 'UPDATE', 'DELETE'];
+    const matrix = fnRows.map(r => ({
+      fn: r.fn, desc: r.desc,
+      cells: acts.map((a, i) => {
+        const key = this.permKey(r.fn, a);
+        const base = this.state.role === 'ROLE_ADMIN' ? 1 : r.user[i];
+        const on = this.state.perms[key] ?? !!base;
+        const s = this.sw(on);
+        return {
+          style: s.style, knobStyle: s.knobStyle,
+          title: this.state.role + ' · ' + r.fn + ' · ' + a,
+          onClick: () => this.setState(st => ({ perms: Object.assign({}, st.perms, { [key]: !on }) }))
+        };
+      })
+    }));
+
+    const allLogs = [
+      { time: '09:41:22', admin: 'phudai', action: 'BAN_USER', target: 'USER_ID_1522', ip: '113.161.44.8', tone: 'rose' },
+      { time: '09:36:04', admin: 'phudai', action: 'UPDATE_PERM', target: 'ROLE_USER · COMMENT', ip: '113.161.44.8', tone: 'violet' },
+      { time: '09:12:58', admin: 'retro_king', action: 'UPLOAD_ROM', target: 'GAME_ID_812', ip: '58.187.20.114', tone: 'violet' },
+      { time: '08:55:31', admin: 'retro_king', action: 'TOGGLE_FEATURED', target: 'GAME_ID_204', ip: '58.187.20.114', tone: 'slate' },
+      { time: '08:40:12', admin: 'phudai', action: 'DELETE_COMMENT', target: 'COMMENT_ID_9931', ip: '113.161.44.8', tone: 'rose' },
+      { time: '08:21:47', admin: 'sys_bot', action: 'BACKUP_DB', target: 'SNAPSHOT_0801', ip: '10.0.0.4', tone: 'slate' },
+      { time: '07:58:09', admin: 'retro_king', action: 'UPDATE_GAME', target: 'GAME_ID_118', ip: '58.187.20.114', tone: 'violet' },
+      { time: '07:33:55', admin: 'phudai', action: 'CREATE_TOURNAMENT', target: 'TOUR_ID_42', ip: '113.161.44.8', tone: 'violet' },
+      { time: '07:10:26', admin: 'sys_bot', action: 'PRUNE_SAVES', target: 'SAVE_STATE_BATCH', ip: '10.0.0.4', tone: 'slate' },
+      { time: '06:44:03', admin: 'retro_king', action: 'UNBAN_USER', target: 'USER_ID_1390', ip: '58.187.20.114', tone: 'slate' }
+    ].map(l => Object.assign({}, l, {
+      initials: l.admin.slice(0, 2).toUpperCase(),
+      avatarStyle: this.avatar(l.admin, l.admin === 'sys_bot' ? 'sky' : 'rose').replace('width:30px;height:30px', 'width:24px;height:24px').replace('font-size:10px', 'font-size:8.5px'),
+      actionStyle: this.tag(l.action, l.tone)
+    }));
+    const lf = this.state.logFilter;
+    const logs = lf === 'Tất cả' ? allLogs : allLogs.filter(l => l.admin === lf);
+
+    return {
+      pageTitle: titles[t][0], pageDesc: titles[t][1],
+      query: this.state.query,
+      onQuery: e => this.setState({ query: e.target.value }),
+      isDash: t === 'dash', isUsers: t === 'users', isGames: t === 'games',
+      isMod: t === 'mod', isRbac: t === 'rbac', isLogs: t === 'logs',
+      goLogs: () => this.setState({ tab: 'logs' }),
+      menu,
+      health: [
+        { label: 'CPU node emu', value: '38%', pct: 38, tone: 'violet' },
+        { label: 'Lưu trữ ROM', value: '41.2 / 80 GB', pct: 52, tone: 'violet' },
+        { label: 'Phiên đang chơi', value: '1.284', pct: 74, tone: 'rose' }
+      ].map(h => Object.assign({}, h, {
+        barStyle: 'height:100%;width:' + h.pct + '%;border-radius:99px;background:' +
+          (h.tone === 'rose' ? 'linear-gradient(90deg,#FB7185,#E11D48)' : 'linear-gradient(90deg,#A78BFA,#6D28D9)') +
+          ';box-shadow:0 0 10px -2px rgba(124,58,237,.6)'
+      })),
+      kpis: [
+        { label: 'Người dùng', value: '12.480', delta: '+4,2%', sub: 'so với tuần trước', up: true },
+        { label: 'Phiên chơi hôm nay', value: '9.312', delta: '+11,8%', sub: 'đỉnh 1.284 đồng thời', up: true },
+        { label: 'Game publish', value: '834', delta: '+12', sub: 'ROM chờ duyệt', up: true },
+        { label: 'Báo cáo mở', value: '18', delta: '-6', sub: 'bình luận cần xử lý', up: false }
+      ].map(k => Object.assign({}, k, {
+        deltaStyle: this.tag(k.delta, k.up ? 'green' : 'rose')
+      })),
+      chart: chartData.map((v, i) => ({
+        day: (i + 18) % 31 + 1,
+        aStyle: 'width:9px;height:' + v + '%;border-radius:5px 5px 3px 3px;background:linear-gradient(180deg,#A78BFA,#6D28D9);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 20px -10px rgba(124,58,237,.7)',
+        bStyle: 'width:5px;height:' + Math.min(96, newUsers[i] * 2) + '%;border-radius:4px 4px 2px 2px;background:rgba(244,63,94,.42);border:1px solid rgba(244,63,94,.28)'
+      })),
+      topGames: [
+        { rank: 1, name: 'Pokemon Emerald', system: 'GBA', plays: '22.7k' },
+        { rank: 2, name: 'Super Mario Bros', system: 'NES', plays: '18.4k' },
+        { rank: 3, name: 'Contra', system: 'NES', plays: '15.1k' },
+        { rank: 4, name: 'Battle City', system: 'NES', plays: '12.9k' },
+        { rank: 5, name: 'Metroid Fusion', system: 'GBA', plays: '9.3k' }
+      ].map(g => Object.assign({}, g, {
+        rankStyle: [
+          'width:24px;height:24px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center',
+          "font-family:'Press Start 2P',monospace;font-size:8.5px",
+          g.rank === 1
+            ? 'background:linear-gradient(145deg,#F43F5E,#E11D48);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 8px 16px -8px rgba(244,63,94,.6)'
+            : g.rank <= 3
+              ? 'background:linear-gradient(145deg,#A78BFA,#6D28D9);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.4)'
+              : 'background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95);color:#5c5a78'
+        ].join(';')
+      })),
+      queue: [
+        { tag: 'ROM', text: '12 file ROM mới chờ kiểm tra checksum', tone: 'violet', to: 'games' },
+        { tag: 'REPORT', text: '18 bình luận bị báo cáo spam / toxic', tone: 'rose', to: 'mod' },
+        { tag: 'APPEAL', text: '4 yêu cầu mở khoá tài khoản', tone: 'slate', to: 'users' },
+        { tag: 'RBAC', text: 'Đề xuất mở quyền TOURNAMENT.CREATE cho ROLE_USER', tone: 'violet', to: 'rbac' }
+      ].map(q => Object.assign({}, q, {
+        tagStyle: this.tag(q.tag, q.tone),
+        onClick: () => this.setState({ tab: q.to })
+      })),
+      logsShort: allLogs.slice(0, 4).map(l => Object.assign({}, l, {
+        summary: l.admin + ' → ' + l.target,
+        ago: l.time
+      })),
+      users,
+      userFilters: ['Tất cả', 'ROLE_ADMIN', 'Bị khoá'].map(f => ({
+        label: f, style: this.pill(this.state.userFilter === f),
+        onClick: () => this.setState({ userFilter: f })
+      })),
+      pages: ['‹', '1', '2', '3', '›'].map((p, i) => ({
+        label: p,
+        style: 'width:32px;height:32px;border-radius:10px;cursor:pointer;font-family:\'Orbitron\',sans-serif;font-size:11px;font-weight:700;transition:all .22s;' +
+          (i === 1
+            ? 'border:1px solid rgba(255,255,255,.6);background:linear-gradient(150deg,#8B5CF6,#6D28D9);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 10px 20px -10px rgba(124,58,237,.6)'
+            : 'border:1px solid rgba(45,32,86,.1);background:rgba(255,255,255,.7);color:#5c5a78;box-shadow:inset 1px 1px 0 rgba(255,255,255,1)')
+      })),
+      games: [
+        { name: 'Pokemon Emerald', system: 'GBA', genre: 'RPG', year: 2004, rom: '16 MB', plays: '22.7k' },
+        { name: 'Super Mario Bros', system: 'NES', genre: 'Platformer', year: 1985, rom: '40 KB', plays: '18.4k' },
+        { name: 'Contra', system: 'NES', genre: 'Run & gun', year: 1988, rom: '128 KB', plays: '15.1k' },
+        { name: 'Battle City', system: 'NES', genre: 'Shooter', year: 1985, rom: '64 KB', plays: '12.9k' },
+        { name: 'Metroid Fusion', system: 'GBA', genre: 'Metroidvania', year: 2002, rom: '8 MB', plays: '9.3k' },
+        { name: 'Bounce Tales', system: 'J2ME', genre: 'Arcade', year: 2008, rom: '512 KB', plays: '6.1k' },
+        { name: 'Advance Wars', system: 'GBA', genre: 'Tactics', year: 2001, rom: '8 MB', plays: '5.4k' }
+      ].map(g => {
+        const on = !!this.state.featured[g.name];
+        const s = this.sw(on);
+        return Object.assign({}, g, {
+          sysStyle: this.tag(g.system, g.system === 'NES' ? 'rose' : g.system === 'GBA' ? 'violet' : 'slate'),
+          switchStyle: s.style, knobStyle: s.knobStyle,
+          onFeature: () => this.setState(st => ({ featured: Object.assign({}, st.featured, { [g.name]: !on }) }))
+        });
+      }),
+      comments: [
+        { user: 'spam_bot_77', game: 'Contra', ago: '12 phút trước', flag: 'SPAM ×7', tone: 'rose', text: 'Truy cập link bên dưới để nhận 9999 xu miễn phí cho tài khoản NestGame của bạn, không cần đăng nhập.' },
+        { user: 'nes_ninja', game: 'Super Mario Bros', ago: '38 phút trước', flag: 'TOXIC ×3', tone: 'rose', text: 'Ai chơi màn 8-1 mà chết là quá tệ, kiểu người này chắc không nên chơi game nữa.' },
+        { user: 'gba_mai', game: 'Pokemon Emerald', ago: '1 giờ trước', flag: 'REPORT ×1', tone: 'violet', text: 'Save slot 3 của mình bị mất sau khi cập nhật, ai gặp lỗi tương tự không? Admin xem giúp mình với.' },
+        { user: 'pixel_hoa', game: 'Battle City', ago: '2 giờ trước', flag: 'REPORT ×1', tone: 'violet', text: 'Bản ROM này có vẻ là hack rom chứ không phải bản gốc 1985, tốc độ tank khác hẳn bản mình từng chơi.' }
+      ].map(c => Object.assign({}, c, {
+        initials: c.user.slice(0, 2).toUpperCase(),
+        avatarStyle: this.avatar(c.user, c.tone === 'rose' ? 'rose' : 'violet'),
+        flagStyle: this.tag(c.flag, c.tone),
+        onOk: () => {}, onNo: () => {}
+      })),
+      roleTabs: ['ROLE_USER', 'ROLE_ADMIN'].map(r => ({
+        label: r, style: this.pill(this.state.role === r),
+        onClick: () => this.setState({ role: r })
+      })),
+      matrix,
+      logs,
+      logCount: 'Hiển thị ' + logs.length + ' / 48.219 bản ghi',
+      logFilters: ['Tất cả', 'phudai', 'retro_king', 'sys_bot'].map(f => ({
+        label: f, style: this.pill(lf === f),
+        onClick: () => this.setState({ logFilter: f })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

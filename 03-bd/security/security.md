@@ -1,4 +1,4 @@
-# 🔑 Thiết kế Bảo mật Hệ thống (Security Design)
+# Thiết kế Bảo mật Hệ thống (Security Design)
 
 Trong mô hình Modular Monolith, Spring Security đóng vai trò là chốt chặn xác thực duy nhất cho toàn bộ hệ thống tại cổng `8080`.
 
@@ -109,14 +109,14 @@ Chính sách nghiệp vụ đã đặc tả ở `02-rd/req/req.md` mục A. Ph�
 ```mermaid
 flowchart TD
     Start([Callback OAuth: nhận provider_user_id + email + email_verified]) --> V{email_verified<br/>= true?}
-    V -->|Không| Reject[❌ 400 OAUTH_EMAIL_NOT_VERIFIED<br/>Không tạo user, không đăng nhập]
+    V -->|Không| Reject[400 OAUTH_EMAIL_NOT_VERIFIED<br/>Không tạo user, không đăng nhập]
     V -->|Có| Q1{Tồn tại bản ghi<br/>provider + provider_user_id?}
 
-    Q1 -->|Có| A["✅ Nhánh a — Đăng nhập thành công<br/>Cấp Access + Refresh Token"]
+    Q1 -->|Có| A["Nhánh a — Đăng nhập thành công<br/>Cấp Access + Refresh Token"]
     Q1 -->|Không| Q2{Email đã tồn tại<br/>trong iam.users?}
 
-    Q2 -->|Có| B["❌ Nhánh b — 409 EMAIL_ALREADY_REGISTERED<br/>KHÔNG tự động liên kết<br/>Hướng dẫn: đăng nhập bằng mật khẩu<br/>rồi liên kết trong Cài đặt"]
-    Q2 -->|Không| C["✅ Nhánh c — Tạo user mới<br/>password_hash = NULL<br/>+ tạo bản ghi liên kết"]
+    Q2 -->|Có| B["Nhánh b — 409 EMAIL_ALREADY_REGISTERED<br/>KHÔNG tự động liên kết<br/>Hướng dẫn: đăng nhập bằng mật khẩu<br/>rồi liên kết trong Cài đặt"]
+    Q2 -->|Không| C["Nhánh c — Tạo user mới<br/>password_hash = NULL<br/>+ tạo bản ghi liên kết"]
 
     classDef ok fill:#dfd,stroke:#2a2;
     classDef bad fill:#fdd,stroke:#a22;

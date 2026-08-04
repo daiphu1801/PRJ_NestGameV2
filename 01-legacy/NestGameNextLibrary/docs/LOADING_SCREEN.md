@@ -147,11 +147,11 @@ window.addEventListener('routeChangeStart', () => console.log('Route starting...
 
 ## Browser Compatibility
 
-- ✅ Chrome 90+
-- ✅ Firefox 88+
-- ✅ Safari 14+
-- ✅ Edge 90+
-- ⚠️ IE 11 (không support blur effect)
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+- IE 11 (không support blur effect)
 
 ---
 

@@ -1,4 +1,4 @@
-# 🎨 Kiến Trúc Frontend & Quy Chuẩn Bảo Mật (Frontend Architecture)
+# Kiến Trúc Frontend & Quy Chuẩn Bảo Mật (Frontend Architecture)
 
 Tài liệu này đặc tả kiến trúc Next.js theo mô hình Feature-Sliced Design (FSD), cơ chế xử lý dữ liệu, khả năng chịu lỗi và các quy chuẩn bảo mật phía Client-side.
 
@@ -6,16 +6,16 @@ Tài liệu này đặc tả kiến trúc Next.js theo mô hình Feature-Sliced 
 
 ## 1. Công nghệ & Thư viện Frontend (Technology Stack)
 
-1.  **Framework chính:** Next.js 16 (App Router) kết hợp TypeScript. Tận dụng Server-Side Rendering (SSR) cho SEO và Static Site Generation (SSG).
-2.  **Styling & Hiệu ứng:** 
+1. **Framework chính:** Next.js 16 (App Router) kết hợp TypeScript. Tận dụng Server-Side Rendering (SSR) cho SEO và Static Site Generation (SSG).
+2. **Styling & Hiệu ứng:**
     *   **TailwindCSS:** Thư viện style chính.
     *   **Framer Motion:** Xử lý các hoạt ảnh mượt mà cho menu, transitions và các thẻ game.
-3.  **Đa ngôn ngữ (i18n):**
+3. **Đa ngôn ngữ (i18n):**
     *   **next-intl:** Thư viện i18n cho App Router. Chọn `next-intl` thay vì `react-i18next` vì nó hỗ trợ **Server Components** nguyên bản (dịch được ngay trong RSC, không buộc component thành client-side), tích hợp sẵn routing theo locale và hỗ trợ ICU MessageFormat cho pluralization.
-4.  **Quản lý Trạng thái (State Management):**
+4. **Quản lý Trạng thái (State Management):**
     *   **TanStack Query (React Query):** Quản lý trạng thái từ máy chủ (caching, sync, optimistic updates).
     *   **Zustand:** Quản lý trạng thái giao diện nội bộ (modal, settings, keybindings).
-5.  **Giả lập Emulator:**
+5. **Giả lập Emulator:**
     *   Thư viện **Nostalgist** tải động các lõi Libretro (FCEUmm cho NES, Nestopia) thông qua WebAssembly (WASM).
     *   *Dynamic Imports:* Tải tài nguyên WASM bất đồng bộ khi chơi game để giảm dung lượng file bundle ban đầu.
 
@@ -65,13 +65,13 @@ frontend/src/
 
 ## 3. Quy chuẩn Bảo mật Frontend
 
-*   **Xác thực Double Token:**
+*  **Xác thực Double Token:**
     *   Access Token (JWT) được lưu hoàn toàn trong bộ nhớ RAM ứng dụng (Application State) để tránh bị mã độc XSS truy xuất lấy trộm.
     *   Refresh Token được lưu trong Secure, HTTP-Only Cookie từ server gửi về với thuộc tính `SameSite=Strict` để chống tấn công CSRF.
     *   Cấu hình **Axios Interceptors** lắng nghe mã lỗi `401 Unauthorized`. Khi Access Token hết hạn, client tự động gửi request lấy Access Token mới qua endpoint `/api/auth/refresh` bằng Cookie Refresh Token.
-*   **Chống mã độc XSS phía Client:**
+*  **Chống mã độc XSS phía Client:**
     *   Đối với các nội dung HTML (như phần mô tả game hoặc bình luận hiển thị dạng rich text), bắt buộc phải làm sạch thông qua thư viện **DOMPurify** ở Client-side trước khi hiển thị lên trình duyệt.
-*   **Cấu hình Content Security Policy (CSP):**
+*  **Cấu hình Content Security Policy (CSP):**
     *   Định cấu hình CSP qua thẻ `<meta>` hoặc HTTP Header để hạn chế trình duyệt tải các script, image từ các nguồn không xác định:
         ```text
         default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://res.cloudinary.com https://nestgame-avatars.s3.amazonaws.com; connect-src 'self' wss://nestgame.com/ws;
@@ -81,12 +81,12 @@ frontend/src/
 
 ## 4. Kiến trúc Dữ liệu, Khả năng Chịu lỗi & Giám sát
 
-*   **Quy định về Data Mapper (Anti-Corruption Layer - ACL):**
+*  **Quy định về Data Mapper (Anti-Corruption Layer - ACL):**
     *   Để ngăn chặn việc thay đổi cấu trúc dữ liệu từ API của Backend làm phá vỡ logic giao diện Frontend, toàn bộ dữ liệu phản hồi từ `shared/api` bắt buộc phải đi qua một lớp **Data Mapper** (nằm tại phân mục `model` hoặc `api` của mỗi entity/feature) trước khi nạp vào store.
     *   Mapper sẽ chuyển đổi DTO thành Domain Models chuẩn Frontend (ví dụ: chuyển định dạng ngày tháng từ ISO String sang đối tượng Date, kiểm tra các giá trị mặc định để tránh lỗi undefined).
-*   **Quy định về Error và Suspense Boundaries (Widget-level Isolation):**
+*  **Quy định về Error và Suspense Boundaries (Widget-level Isolation):**
     *   Các widget chính như `<GameConsole />`, `<CommentBox />` phải được bọc trong React `ErrorBoundary` và `Suspense` riêng biệt. Khi một widget bị lỗi tải dữ liệu hoặc lỗi render, widget đó sẽ hiển thị giao diện fallback thân thiện trong khi các phần khác của trang vẫn hoạt động bình thường.
-*   **Hệ thống giám sát lỗi Client-side (Sentry Observability):**
+*  **Hệ thống giám sát lỗi Client-side (Sentry Observability):**
     *   Tích hợp **Sentry** ở client-side để tự động phát hiện và ghi lại các lỗi runtime chưa được xử lý (uncaught exceptions), lỗi bị bắt bởi các Error Boundaries, và lỗi gọi API (HTTP status ≥ 500).
     *   Cấu hình Sentry đính kèm thông tin ngữ cảnh ẩn danh (như loại trình duyệt, phiên bản OS, route hiện tại, và ID người dùng đã mã hóa) giúp đội ngũ phát triển dễ dàng tái hiện và vá lỗi từ xa.
 
@@ -175,10 +175,10 @@ Kèm test tự động (Vitest) đối chiếu: **mọi giá trị trong enum `E
 
 ### D. Yêu cầu SEO & Accessibility
 
-*   `generateMetadata()` của mỗi route phải sinh `alternates.languages` cho đủ 2 locale (thẻ `hreflang`) và `alternates.canonical`.
-*   `sitemap.ts` phải liệt kê **cả hai** phiên bản URL của mỗi trang.
-*   `<html lang={locale}>` set động trong `[locale]/layout.tsx`.
-*   Component `LocaleSwitcher` phải giữ nguyên đường dẫn hiện tại khi đổi ngôn ngữ (dùng `usePathname` của next-intl, không dùng của `next/navigation` — bản của next-intl đã tự loại bỏ locale prefix).
+*  `generateMetadata()` của mỗi route phải sinh `alternates.languages` cho đủ 2 locale (thẻ `hreflang`) và `alternates.canonical`.
+*  `sitemap.ts` phải liệt kê **cả hai** phiên bản URL của mỗi trang.
+*  `<html lang={locale}>` set động trong `[locale]/layout.tsx`.
+*  Component `LocaleSwitcher` phải giữ nguyên đường dẫn hiện tại khi đổi ngôn ngữ (dùng `usePathname` của next-intl, không dùng của `next/navigation` — bản của next-intl đã tự loại bỏ locale prefix).
 
 ### E. Ba lỗi thường gặp cần phòng ngừa
 

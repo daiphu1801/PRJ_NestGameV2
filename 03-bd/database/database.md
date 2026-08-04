@@ -1,4 +1,4 @@
-## 🗄️ 2. Thiết kế Cơ sở Dữ liệu (PostgreSQL Schemas Separation)
+## 2. Thiết kế Cơ sở Dữ liệu (PostgreSQL Schemas Separation)
 
 Để chuẩn bị sẵn sàng cho việc phân tách thành Microservices sau này, cơ sở dữ liệu PostgreSQL (`nestgame_db`) sẽ được chia làm 5 **Schemas** độc lập đại diện cho các Bounded Contexts. Không tạo khóa ngoại (Foreign Key) chéo giữa các Schemas khác nhau.
 

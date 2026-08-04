@@ -1,4 +1,4 @@
-# 🛡️ Thẻ Kính Lồng Nền (Glass Card Presets)
+# Thẻ Kính Lồng Nền (Glass Card Presets)
 
 Tài liệu này chứa mã nguồn Tailwind CSS mẫu cho các thẻ lồng kính (Glass Containers) với các cấp độ hiển thị khác nhau.
 

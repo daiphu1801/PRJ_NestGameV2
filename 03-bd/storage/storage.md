@@ -40,7 +40,7 @@ Hệ thống sử dụng MinIO (tương thích AWS S3 API) để lưu trữ các
 
 ---
 
-## 🔄 3. Giao tiếp Bất đồng bộ qua Spring Application Events
+## 3. Giao tiếp Bất đồng bộ qua Spring Application Events
 
 Thay vì sử dụng Message Broker Kafka phức tạp, các Module con giao tiếp bất đồng bộ thông qua cơ chế sự kiện nội bộ của Spring Framework. Điều này giúp tối ưu hóa hiệu năng (chạy in-memory trong JVM) và giữ các module tách biệt.
 
@@ -99,7 +99,7 @@ public class GamePlayedListener {
 ```
 
 > [!TIP]
-> **Cấu hình Virtual Threads (Spring Boot 3.2+):** Để kích hoạt việc sử dụng Virtual Threads (luồng ảo) cho các tác vụ bất đồng bộ `@Async` và toàn bộ request HTTP nhằm tối ưu tài nguyên, ta thêm cấu hình sau vào `application.properties`:
+> **Cấu hình Virtual Threads (Spring Boot 4.0, JDK 21):** Để kích hoạt việc sử dụng Virtual Threads (luồng ảo) cho các tác vụ bất đồng bộ `@Async` và toàn bộ request HTTP nhằm tối ưu tài nguyên, ta thêm cấu hình sau vào `application.properties`:
 > ```properties
 > spring.threads.virtual.enabled=true
 > ```
@@ -131,7 +131,7 @@ public class GamePlayedListener {
 
 ---
 
-## 🔑 4. Cơ chế Bảo mật Spring Security JWT Tích hợp
+## 4. Cơ chế Bảo mật Spring Security JWT Tích hợp
 
 Trong mô hình Modular Monolith, Spring Security đóng vai trò là chốt chặn xác thực duy nhất cho toàn bộ hệ thống tại cổng `8080`.
 
@@ -156,16 +156,16 @@ Trong mô hình Modular Monolith, Spring Security đóng vai trò là chốt ch�
 ```text
 [HTTP Request]
       │
-      ▼
+      ↓
 SecurityFilterChain (Spring Security)
       │
-      ├─► JwtAuthenticationFilter (Verify JWT & Đính kèm SecurityContext)
+      ├─→ JwtAuthenticationFilter (Verify JWT & Đính kèm SecurityContext)
       │
-      ▼
+      ↓
 Controller Dispatcher (MVC)
       │
-      ├─► Endpoint API (Yêu cầu xác thực như Save State)
-      └─► Endpoint Công khai (Như xem danh mục Game)
+      ├─→ Endpoint API (Yêu cầu xác thực như Save State)
+      └─→ Endpoint Công khai (Như xem danh mục Game)
 ```
 
 ### B. Cấu hình Security Filter Chain mẫu (Java):
@@ -253,7 +253,7 @@ Sử dụng Redis-based rate limiter (Bucket4j + Redis) với các ngưỡng gi�
 
 ---
 
-## 🐳 5. Thiết lập Môi trường chạy Docker Compose (`docker-compose.yml`)
+## 5. Thiết lập Môi trường chạy Docker Compose (`docker-compose.yml`)
 
 Để phát triển local nhanh chóng, toàn bộ các dịch vụ hạ tầng phụ trợ (Backing Services) được cấu hình trong 1 file Docker Compose duy nhất:
 

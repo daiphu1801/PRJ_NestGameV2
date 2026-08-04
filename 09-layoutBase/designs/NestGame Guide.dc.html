@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;500;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--page:linear-gradient(160deg,#f7f8fd 0%,#eceefb 45%,#f6f2fa 100%);--bodybg:#eef0f8;
+--orbP:rgba(var(--pgGlow),.28);--orbR:rgba(var(--roseGlow),.22);--orbC:rgba(56,189,248,.20);
+--grid:rgba(15,15,35,.035);
+--g1:rgba(255,255,255,.72);--g2:rgba(255,255,255,.64);--g3:rgba(255,255,255,.55);--gh:rgba(255,255,255,.98);
+--bd:rgba(255,255,255,.9);--bd2:rgba(255,255,255,.95);--hair:rgba(15,15,35,.1);
+--shc:45,32,86;
+--t1:#191634;--t2:#3d3a5c;--t3:#5c5a78;--t4:#6a6788;
+--acc:#7C3AED;--accd:#4c1d95;
+--pg1:#8B5CF6;--pg2:#6D28D9;--pgGlow:124,58,237;--pgFg:#fff;
+--rose1:#F43F5E;--rose2:#E11D48;--rose2b:#FB7185;--roseGlow:244,63,94;--roseFg:#fff;
+--avA:#c4b5fd;--avB:#8B5CF6;
+--chip:rgba(238,239,250,.85);
+--st1:#e6e3f5;--st2:#eeecfa;--ph:#9a95b8;
+--nesFg:#B91C1C;--nesBg:rgba(239,68,68,.14);--nesBd:rgba(239,68,68,.35);
+--gbaFg:#15803D;--gbaBg:rgba(34,197,94,.14);--gbaBd:rgba(34,197,94,.35);
+--j2Fg:#C2410C;--j2Bg:rgba(249,115,22,.14);--j2Bd:rgba(249,115,22,.35);
+--introg:linear-gradient(150deg,rgba(var(--pgGlow),.14),rgba(255,255,255,.6) 62%);
+}
+:root[data-ng-theme="dark"]{
+--page:linear-gradient(165deg,#141414 0%,#0c0c0c 52%,#070707 100%);--bodybg:#070707;
+--orbP:rgba(255,255,255,.055);--orbR:rgba(255,255,255,.04);--orbC:rgba(255,255,255,.045);
+--grid:rgba(255,255,255,.035);
+--g1:rgba(255,255,255,.075);--g2:rgba(255,255,255,.06);--g3:rgba(255,255,255,.045);--gh:rgba(255,255,255,.125);
+--bd:rgba(255,255,255,.1);--bd2:rgba(255,255,255,.2);--hair:rgba(255,255,255,.1);
+--shc:0,0,0;
+--t1:#f4f4f4;--t2:#cfcfcf;--t3:#9d9d9d;--t4:#7c7c7c;
+--acc:#efefef;--accd:#ffffff;
+--pg1:#ededed;--pg2:#c6c6c6;--pgGlow:255,255,255;--pgFg:#141414;
+--rose1:#e6e6e6;--rose2:#bcbcbc;--rose2b:#f6f6f6;--roseGlow:255,255,255;--roseFg:#141414;
+--avA:#dcdcdc;--avB:#9a9a9a;
+--chip:rgba(255,255,255,.07);
+--st1:#1d1d1d;--st2:#161616;--ph:#7c7c7c;
+--shine:rgba(255,255,255,.055);
+--herob:linear-gradient(150deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 52%,rgba(255,255,255,.14));
+--introg:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 62%);
+--nesFg:#ededed;--nesBg:rgba(255,255,255,.09);--nesBd:rgba(255,255,255,.17);
+--gbaFg:#d8d8d8;--gbaBg:rgba(255,255,255,.07);--gbaBd:rgba(255,255,255,.13);
+--j2Fg:#c2c2c2;--j2Bg:rgba(255,255,255,.055);--j2Bd:rgba(255,255,255,.11);
+}
+html{overflow-x:clip}
+html,body{margin:0;padding:0}
+body{overflow-x:clip}
+body{background:var(--bodybg);font-family:"Outfit",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+a:hover{color:var(--accd)}
+input{font-family:inherit}
+input::placeholder{color:var(--t4)}
+header[data-hd="wide"]{width:100vw;margin-left:calc(50% - 50vw);border-radius:0;border-left-color:transparent;border-right-color:transparent;padding-left:38px;padding-right:30px;background:var(--g1);box-shadow:0 10px 30px -18px rgba(var(--shc),.5)}
+@keyframes ng-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-24px) scale(1.06)}}
+@keyframes ng-drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-26px,20px) scale(1.08)}}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;overflow:hidden;background:var(--page);padding-bottom:90px;transition:background .3s">
+
+  <div style="position:absolute;top:-220px;right:-120px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,var(--orbP),rgba(var(--pgGlow),0) 68%);filter:blur(28px);animation:ng-drift 26s ease-in-out infinite;pointer-events:none"></div>
+  <div style="position:absolute;top:760px;left:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,var(--orbC),rgba(255,255,255,0) 70%);filter:blur(32px);animation:ng-drift2 32s ease-in-out infinite;pointer-events:none"></div>
+  <div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 70% at 50% 18%,#000,transparent)"></div>
+
+  <div style="position:relative;max-width:1320px;min-width:1240px;margin:0 auto;padding:0 28px">
+
+    <header data-hd="pill" style="position:sticky;top:14px;z-index:50;display:flex;align-items:center;gap:20px;padding:10px 12px 10px 20px;border-radius:999px;background:var(--g1);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--bd);box-shadow:0 10px 34px -14px rgba(var(--shc),.28),inset 0 1px 1px var(--bd);transition:width .34s cubic-bezier(.4,0,.2,1),margin .34s cubic-bezier(.4,0,.2,1),border-radius .34s cubic-bezier(.4,0,.2,1),padding .34s cubic-bezier(.4,0,.2,1),box-shadow .34s ease,background .3s">
+      <a href="NestGame Home.dc.html" style="display:flex;align-items:center;gap:11px;flex-shrink:0">
+        <div style="width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--pg1),var(--pg2));box-shadow:0 6px 16px -5px rgba(var(--pgGlow),.4),inset 0 1px 1px rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:10px;color:var(--pgFg)">N</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-family:'Press Start 2P',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--t1)">NEST<span style="color:var(--acc)">GAME</span></span>
+          <span style="font-family:'Orbitron',sans-serif;font-size:7.5px;letter-spacing:.24em;color:var(--t3);text-transform:uppercase">Cloud Emulator v2</span>
+        </div>
+      </a>
+
+      <nav style="display:flex;align-items:center;gap:2px;flex-shrink:0;padding:4px;border-radius:999px;background:var(--chip);border:1px solid var(--bd)">
+        <sc-for list="{{ navTabs }}" as="tab" hint-placeholder-count="3">
+          <a href="{{ tab.href }}" style="{{ tab.style }}">{{ tab.label }}</a>
+        </sc-for>
+        <div style="position:relative">
+          <button onClick="{{ toggleExplore }}" style="{{ exploreStyle }}">
+            Khám phá
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ caretStyle }}"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{ exploreOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:calc(100% + 10px);left:0;width:236px;z-index:60;border-radius:16px;overflow:hidden;background:var(--g1);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid var(--bd);box-shadow:0 22px 48px -18px rgba(var(--shc),.5),inset 0 1px 1px var(--bd)">
+              <sc-for list="{{ exploreItems }}" as="e" hint-placeholder-count="6">
+                <a href="{{ e.href }}" style="{{ e.style }}" style-hover="background:var(--gh);color:var(--acc)">
+                  <span>{{ e.label }}</span>
+                  <span style="{{ e.badgeStyle }}">{{ e.badge }}</span>
+                </a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <a href="NestGame Guide.dc.html" style="{{ guideStyle }}">Hướng dẫn</a>
+      </nav>
+
+      <div style="position:relative;display:flex;align-items:center;flex:1 1 120px;min-width:0;max-width:290px">
+        <span style="position:absolute;left:14px;display:flex;color:var(--t4);pointer-events:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+        <input value="{{ query }}" onInput="{{ onQuery }}" placeholder="Tìm game…" style="width:100%;box-sizing:border-box;padding:10px 14px 10px 36px;border-radius:999px;background:var(--g3);border:1px solid var(--hair);color:var(--t1);font-size:13px;outline:none;transition:all .2s" style-focus="border-color:var(--bd2);background:var(--gh)">
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <button onClick="{{ toggleLang }}" title="Đổi ngôn ngữ" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--hair);background:var(--g3);color:var(--t2);cursor:pointer;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;transition:all .2s" style-hover="border-color:var(--bd2);color:var(--acc)">{{ lang }}</button>
+        <button onClick="{{ toggleTheme }}" title="Đổi sáng / tối" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--hair);background:var(--g3);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s" style-hover="border-color:var(--bd2);color:var(--acc)">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </sc-if>
+        </button>
+        <button style="width:34px;height:34px;border-radius:50%;border:1px solid var(--hair);background:var(--g3);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s" style-hover="border-color:var(--bd2);color:var(--acc)" title="Thông báo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></button>
+        <div style="width:1px;height:20px;background:var(--hair)"></div>
+        <div style="display:flex;align-items:center;gap:9px;padding:4px 14px 4px 5px;border-radius:999px;background:var(--g3);border:1px solid var(--bd);cursor:pointer;transition:all .2s" style-hover="border-color:var(--bd2)">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(140deg,var(--avA),var(--avB));box-shadow:inset 0 1px 1px rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:10.5px;font-weight:700;color:var(--pgFg)">PD</div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <span style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:var(--t1)">phudai</span>
+            <span style="font-size:9px;color:var(--t3);letter-spacing:.06em">LV.12</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-bottom:26px;border-bottom:1px solid var(--hair);margin-bottom:6px">
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+        <span style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--t4)">Hướng dẫn · v2.0</span>
+        <h1 style="margin:0;font-family:'Orbitron',sans-serif;font-size:52px;line-height:1.04;font-weight:900;color:var(--t1);letter-spacing:-.02em;text-wrap:pretty">Chơi, lưu và đấu<br>trên NestGame</h1>
+      </div>
+      <p style="margin:0;max-width:340px;font-size:14px;line-height:1.75;color:var(--t3);text-wrap:pretty">Từ lần chơi đầu tiên tới gán phím, quản lý save slot và đấu netplay. Đọc mất chừng bốn phút.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:216px 1fr;gap:64px;align-items:start">
+
+      <aside style="position:sticky;top:96px;display:flex;flex-direction:column;gap:2px;padding-top:34px">
+        <sc-for list="{{ toc }}" as="i" hint-placeholder-count="5">
+          <a href="{{ i.href }}" onClick="{{ i.select }}" style="{{ i.style }}">
+            <span style="{{ i.numStyle }}">{{ i.num }}</span>
+            <span>{{ i.label }}</span>
+          </a>
+        </sc-for>
+        <div style="height:1px;background:var(--hair);margin:16px 0"></div>
+        <span style="font-size:12px;line-height:1.6;color:var(--t4)">Cần trợ giúp thêm?<br><a href="#">Gửi phản hồi</a></span>
+      </aside>
+
+      <main style="display:flex;flex-direction:column">
+
+        <section id="buoc-dau" style="padding:34px 0 42px;scroll-margin-top:96px">
+          <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;color:var(--t4)">01</span>
+            <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;letter-spacing:-.005em;color:var(--t1)">Lần chơi đầu tiên</h2>
+          </div>
+          <p style="margin:0 0 26px 32px;max-width:640px;font-size:14px;line-height:1.75;color:var(--t3);text-wrap:pretty">Khoảng ba mươi giây, chưa cần tài khoản. Mọi thứ chạy trong tab của bạn.</p>
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:32px 190px 1fr;gap:22px;align-items:baseline;padding:18px 0;border-top:1px solid var(--hair)">
+              <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--t4)">{{ s.num }}</span>
+              <h3 style="margin:0;font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--t1);text-wrap:pretty">{{ s.title }}</h3>
+              <p style="margin:0;font-size:14px;line-height:1.7;color:var(--t3);text-wrap:pretty">{{ s.body }}</p>
+            </div>
+          </sc-for>
+        </section>
+
+        <section id="dieu-khien" style="padding:34px 0 42px;border-top:1px solid var(--hair);scroll-margin-top:96px">
+          <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;color:var(--t4)">02</span>
+            <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;letter-spacing:-.005em;color:var(--t1)">Điều khiển</h2>
+          </div>
+          <p style="margin:0 0 26px 32px;max-width:640px;font-size:14px;line-height:1.75;color:var(--t3);text-wrap:pretty">Phím mặc định dưới đây đổi được trong Cài đặt → Gán phím. Cấu hình lưu theo tài khoản.</p>
+
+          <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:20px;padding:0 0 12px">
+            <sc-for list="{{ keyHeads }}" as="h" hint-placeholder-count="4">
+              <span style="font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--t4)">{{ h }}</span>
+            </sc-for>
+          </div>
+          <sc-for list="{{ keyRows }}" as="r" hint-placeholder-count="6">
+            <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:20px;align-items:center;padding:13px 0;border-top:1px solid var(--hair)">
+              <span style="font-size:14px;color:var(--t2)">{{ r.action }}</span>
+              <span style="{{ r.kbd }}">{{ r.nes }}</span>
+              <span style="{{ r.kbd }}">{{ r.gba }}</span>
+              <span style="{{ r.kbd }}">{{ r.j2me }}</span>
+            </div>
+          </sc-for>
+
+          <div style="display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:center;margin-top:30px;padding-top:26px;border-top:1px solid var(--hair)">
+            <div style="border-radius:14px;overflow:hidden;border:1px solid var(--bd);background:repeating-linear-gradient(45deg,var(--st1) 0 8px,var(--st2) 8px 16px);height:118px;display:flex;align-items:center;justify-content:center">
+              <span style="font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.06em;color:var(--ph);text-align:center;padding:0 14px">sơ đồ tay cầm<br>~ 210 × 118</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <h3 style="margin:0;font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--t1)">Dùng tay cầm</h3>
+              <p style="margin:0;max-width:560px;font-size:14px;line-height:1.7;color:var(--t3);text-wrap:pretty">Cắm tay cầm USB hoặc kết nối Bluetooth rồi bấm một nút bất kỳ — trình duyệt nhận qua Gamepad API và NestGame tự gán layout chuẩn. Phản hồi rung chưa được hỗ trợ.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="save-slot" style="padding:34px 0 42px;border-top:1px solid var(--hair);scroll-margin-top:96px">
+          <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;color:var(--t4)">03</span>
+            <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;letter-spacing:-.005em;color:var(--t1)">Năm save slot</h2>
+          </div>
+          <p style="margin:0 0 28px 32px;max-width:640px;font-size:14px;line-height:1.75;color:var(--t3);text-wrap:pretty">Mỗi game có năm slot riêng. Khi lưu, NestGame chụp khung hình hiện tại làm thumbnail rồi nén trạng thái ở nền nên bạn không tụt khung hình. Slot bị khoá trong lúc ghi, hai thiết bị không thể ghi đè lẫn nhau.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
+            <sc-for list="{{ slots }}" as="s" hint-placeholder-count="5">
+              <div style="{{ s.style }}">
+                <div style="aspect-ratio:4/3;border-radius:12px;background:repeating-linear-gradient(45deg,var(--st1) 0 6px,var(--st2) 6px 12px);border:1px solid var(--bd)"></div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+                  <span style="font-family:'Press Start 2P',monospace;font-size:8.5px;color:var(--t2)">SLOT {{ s.i }}</span>
+                  <span style="font-size:11px;color:var(--t4)">{{ s.meta }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <p style="margin:24px 0 0;font-size:13.5px;line-height:2;color:var(--t3)">Phím nóng: <span style="{{ kbdInline }}">F5</span> lưu nhanh vào slot đang chọn · <span style="{{ kbdInline }}">F8</span> tải lại · <span style="{{ kbdInline }}">Shift</span> + số để đổi slot.</p>
+        </section>
+
+        <section id="netplay" style="padding:34px 0 42px;border-top:1px solid var(--hair);scroll-margin-top:96px">
+          <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;color:var(--t4)">04</span>
+            <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;letter-spacing:-.005em;color:var(--t1)">Đấu và chat</h2>
+          </div>
+          <p style="margin:0 0 26px 32px;max-width:640px;font-size:14px;line-height:1.75;color:var(--t3);text-wrap:pretty">Ba tính năng cộng đồng, đều cần đăng nhập.</p>
+          <sc-for list="{{ social }}" as="c" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:130px 210px 1fr;gap:22px;align-items:baseline;padding:20px 0;border-top:1px solid var(--hair)">
+              <span style="{{ c.tagStyle }}">{{ c.tag }}</span>
+              <h3 style="margin:0;font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--t1);text-wrap:pretty">{{ c.title }}</h3>
+              <p style="margin:0;font-size:14px;line-height:1.7;color:var(--t3);text-wrap:pretty">{{ c.body }}</p>
+            </div>
+          </sc-for>
+        </section>
+
+        <section id="faq" style="padding:34px 0 20px;border-top:1px solid var(--hair);scroll-margin-top:96px">
+          <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:22px">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;color:var(--t4)">05</span>
+            <h2 style="margin:0;font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;letter-spacing:-.005em;color:var(--t1)">Câu hỏi thường gặp</h2>
+          </div>
+          <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+            <div style="border-top:1px solid var(--hair)">
+              <button onClick="{{ f.toggle }}" style="width:100%;display:grid;grid-template-columns:1fr 26px;gap:18px;align-items:center;padding:19px 0;background:transparent;border:none;cursor:pointer;text-align:left;font-family:'Orbitron',sans-serif;font-size:15px;font-weight:500;color:var(--t1);transition:color .2s" style-hover="color:var(--acc)">
+                {{ f.q }}
+                <span style="{{ f.iconStyle }}">+</span>
+              </button>
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                <p style="margin:0;padding:0 60px 22px 0;max-width:760px;font-size:14px;line-height:1.8;color:var(--t3);text-wrap:pretty">{{ f.a }}</p>
+              </sc-if>
+            </div>
+          </sc-for>
+        </section>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:22px;padding:24px 28px;border-radius:20px;background:var(--g2);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--bd);box-shadow:0 16px 40px -22px rgba(var(--shc),.4),inset 0 1px 1px var(--bd)">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--t1)">Xong rồi — chọn game thôi.</span>
+            <span style="font-size:13px;color:var(--t3)">834 tựa game NES, GBA và J2ME đang chờ.</span>
+          </div>
+          <a href="NestGame Home.dc.html" style="display:flex;align-items:center;gap:9px;padding:14px 22px;border-radius:13px;border:1px solid var(--bd2);background:linear-gradient(140deg,var(--pg1),var(--pg2));color:var(--pgFg);font-family:'Orbitron',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.1em;box-shadow:0 10px 24px -10px rgba(var(--shc),.5),inset 0 1px 1px rgba(255,255,255,.3);transition:all .2s" style-hover="transform:translateY(-2px);color:var(--pgFg)">VÀO THƯ VIỆN <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:1200},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'light' | 'dark'&quot;,&quot;section&quot;:&quot;Giao diện&quot;}}">
+const KBD = 'display:inline-flex;align-items:center;justify-content:center;min-width:36px;padding:6px 10px;border-radius:9px;background:var(--chip);border:1px solid var(--bd);box-shadow:inset 0 -2px 0 rgba(var(--shc),.12);font-family:"Orbitron",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--t2)';
+const KBD_MONO = KBD.replace('"Orbitron",sans-serif', 'ui-monospace,Menlo,monospace');
+
+const SECTIONS = [
+  { id: 'buoc-dau', num: '01', label: 'Lần chơi đầu' },
+  { id: 'dieu-khien', num: '02', label: 'Điều khiển' },
+  { id: 'save-slot', num: '03', label: 'Save slot' },
+  { id: 'netplay', num: '04', label: 'Đấu và chat' },
+  { id: 'faq', num: '05', label: 'Câu hỏi' }
+];
+
+class Component extends DCLogic {
+  state = { theme: 'dark', open: 0, active: 'buoc-dau', query: '', lang: 'VI', explore: false };
+
+  componentDidMount() {
+    const t = this.props.theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-ng-theme', t);
+    this.setState({ theme: t });
+
+    this.obs = new IntersectionObserver(entries => {
+      const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (vis) this.setState({ active: vis.target.id });
+    }, { rootMargin: '-100px 0px -60% 0px' });
+    SECTIONS.forEach(s => {
+      const el = document.getElementById(s.id);
+      if (el) this.obs.observe(el);
+    });
+
+    this.onScroll = () => {
+      const hd = document.querySelector('header[data-hd]');
+      if (hd) hd.setAttribute('data-hd', window.scrollY > 24 ? 'wide' : 'pill');
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+  }
+
+  componentWillUnmount() {
+    if (this.obs) this.obs.disconnect();
+    window.removeEventListener('scroll', this.onScroll);
+  }
+
+  setTheme(t) {
+    document.documentElement.setAttribute('data-ng-theme', t);
+    this.setState({ theme: t });
+  }
+
+  tabStyle(on) {
+    return [
+      'display:flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;white-space:nowrap',
+      'border:1px solid ' + (on ? 'var(--bd2)' : 'transparent'),
+      'background:' + (on ? 'var(--gh)' : 'transparent'),
+      'box-shadow:' + (on ? '0 4px 14px -6px rgba(var(--shc),.35),inset 0 1px 1px var(--bd)' : 'none'),
+      "font-family:'Orbitron',sans-serif;font-size:11px;font-weight:" + (on ? 700 : 400),
+      'letter-spacing:.08em;color:' + (on ? 'var(--accd)' : 'var(--t3)'),
+      'cursor:pointer;transition:all .2s'
+    ].join(';');
+  }
+
+  headerVals() {
+    const open = this.state.explore;
+    return {
+      lang: this.state.lang,
+      query: this.state.query,
+      exploreOpen: open,
+      onQuery: e => this.setState({ query: e.target.value }),
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'VI' ? 'EN' : 'VI' })),
+      toggleExplore: () => this.setState(s => ({ explore: !s.explore })),
+      exploreStyle: this.tabStyle(open),
+      guideStyle: this.tabStyle(true),
+      caretStyle: 'transition:transform .2s;transform:rotate(' + (open ? '180deg' : '0deg') + ')',
+      navTabs: [
+        { label: 'Trang chủ', href: 'NestGame Home.dc.html' },
+        { label: 'Thư viện', href: 'NestGame Library.dc.html' },
+        { label: 'Nổi bật', href: '#' }
+      ].map(t => ({ label: t.label, href: t.href, style: this.tabStyle(false) })),
+      exploreItems: [
+        { label: 'Ngẫu nhiên', badge: '' },
+        { label: 'Must play', badge: '' },
+        { label: 'Hệ máy', badge: 'NEW' },
+        { label: 'Game của tháng', badge: 'HOT' },
+        { label: 'Flash classics', badge: '' },
+        { label: 'Java mobile', badge: '' }
+      ].map((e, i) => Object.assign({}, e, {
+        href: '#',
+        style: 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;font-size:13px;color:var(--t2);transition:all .2s;' + (i > 0 ? 'border-top:1px solid var(--hair);' : ''),
+        badgeStyle: e.badge
+          ? 'padding:3px 7px;border-radius:5px;background:var(--chip);border:1px solid var(--bd);font-family:"Press Start 2P",monospace;font-size:7px;letter-spacing:.04em;color:var(--acc)'
+          : 'display:none'
+      }))
+    };
+  }
+
+  renderVals() {
+    const dark = this.state.theme === 'dark';
+    return Object.assign(this.headerVals(), {
+      isDark: dark,
+      isLight: !dark,
+      themeLabel: dark ? 'SÁNG' : 'TỐI',
+      toggleTheme: () => this.setTheme(dark ? 'light' : 'dark'),
+      kbdInline: KBD_MONO + ';min-width:0;padding:4px 8px;font-size:11px',
+      toc: SECTIONS.map(s => {
+        const on = this.state.active === s.id;
+        return {
+          label: s.label,
+          num: s.num,
+          href: '#' + s.id,
+          select: () => this.setState({ active: s.id }),
+          style: 'display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;padding:11px 12px 11px 10px;border-radius:11px;font-family:"Orbitron",sans-serif;font-size:12.5px;font-weight:' + (on ? 700 : 400) + ';color:' + (on ? 'var(--t1)' : 'var(--t3)') + ';background:' + (on ? 'var(--g2)' : 'transparent') + ';border:1px solid ' + (on ? 'var(--bd)' : 'transparent') + ';transition:all .2s',
+          numStyle: 'font-family:ui-monospace,Menlo,monospace;font-size:11px;color:' + (on ? 'var(--acc)' : 'var(--t4)')
+        };
+      }),
+      steps: [
+        { num: '01', title: 'Chọn game', body: 'Mở Thư viện, lọc theo hệ máy hoặc tìm theo tên. Chơi thử không cần đăng nhập.' },
+        { num: '02', title: 'Bấm QUICK PLAY', body: 'Core giả lập tải về máy bạn trong vài giây rồi chạy ngay trong tab, không cài đặt.' },
+        { num: '03', title: 'Chơi bằng bàn phím', body: 'Dùng phím mặc định ở mục dưới, hoặc cắm tay cầm và bấm một nút để nhận diện.' },
+        { num: '04', title: 'Lưu tiến trình', body: 'Đăng nhập rồi bấm LƯU để ghi vào một trong năm slot, kèm ảnh khung hình.' }
+      ],
+      keyHeads: ['Hành động', 'NES', 'GBA', 'J2ME'],
+      keyRows: [
+        { action: 'Di chuyển', nes: '↑ ↓ ← →', gba: '↑ ↓ ← →', j2me: '↑ ↓ ← →', mono: true },
+        { action: 'Nút A', nes: 'X', gba: 'X', j2me: '5' },
+        { action: 'Nút B', nes: 'Z', gba: 'Z', j2me: '7' },
+        { action: 'L / R', nes: '—', gba: 'Q / W', j2me: '—' },
+        { action: 'Start', nes: 'Enter', gba: 'Enter', j2me: 'Enter' },
+        { action: 'Select', nes: 'Shift', gba: 'Shift', j2me: '0' }
+      ].map(r => Object.assign({}, r, { kbd: r.mono ? KBD_MONO : KBD })),
+      slots: [
+        { i: 1, meta: 'hôm qua' },
+        { i: 2, meta: '3 ngày' },
+        { i: 3, meta: 'trống' },
+        { i: 4, meta: '1 tuần' },
+        { i: 5, meta: 'trống' }
+      ].map(s => Object.assign({}, s, {
+        style: 'display:flex;flex-direction:column;gap:10px;' + (s.meta === 'trống' ? 'opacity:.5;' : '')
+      })),
+      social: [
+        { tag: 'STOMP', title: 'Chat trong phòng chơi', body: 'Người đang chơi cùng tựa game vào chung một phòng chat thời gian thực, không rời khỏi màn hình game.' },
+        { tag: 'NETPLAY', title: 'Đấu đối kháng trực tiếp', body: 'Ghép cặp rồi đồng bộ tín hiệu phím qua WebRTC. Mạng dưới 60ms cho cảm giác gần như chơi cùng máy.' },
+        { tag: 'TOURNAMENT', title: 'Speedrun và high score', body: 'Nộp thành tích kèm file replay phím bấm; hệ thống đối chiếu mã băm để chống gian lận.' }
+      ].map(c => Object.assign({}, c, {
+        tagStyle: 'align-self:center;justify-self:start;padding:6px 11px;border-radius:8px;background:var(--chip);border:1px solid var(--bd);font-family:"Press Start 2P",monospace;font-size:8px;letter-spacing:.04em;color:var(--t2)'
+      })),
+      faqs: [
+        { q: 'Tôi có cần tài khoản để chơi không?', a: 'Không. Bạn chơi thử ngay không cần đăng nhập. Tài khoản chỉ cần khi muốn lưu tiến trình lên cloud, thêm game yêu thích, chat hoặc tham gia giải đấu.' },
+        { q: 'Game chạy trên máy chủ hay trên máy tôi?', a: 'Trên máy bạn. Core giả lập được biên dịch sang WebAssembly và chạy trong sandbox của trình duyệt, nên độ trễ phím gần như bằng không và server không phải xử lý khung hình.' },
+        { q: 'Máy yếu có chơi được không?', a: 'Được. Bật chế độ tiết kiệm để giảm hiệu ứng kính mờ và ánh sáng nền; trình duyệt cũng tự giảm hiệu ứng nếu hệ thống của bạn bật giảm chuyển động.' },
+        { q: 'Save state của tôi lưu ở đâu?', a: 'Trạng thái được nén ở phía máy bạn rồi tải lên bộ lưu trữ đối tượng của NestGame. File có bật versioning nên slot xoá nhầm vẫn có thể khôi phục.' }
+      ].map((f, i) => Object.assign({}, f, {
+        open: this.state.open === i,
+        toggle: () => this.setState(s => ({ open: s.open === i ? -1 : i })),
+        iconStyle: 'flex-shrink:0;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--chip);border:1px solid var(--bd);font-family:"Orbitron",sans-serif;font-size:14px;color:var(--acc);transition:transform .2s;transform:rotate(' + (this.state.open === i ? '45deg' : '0deg') + ')'
+      }))
+    });
+  }
+}
+</script>
+</body>
+</html>

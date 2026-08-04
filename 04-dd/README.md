@@ -1,9 +1,9 @@
-# 🔧 04-dd: Thiết Kế Chi Tiết (Detail Design)
+# 04-dd: Thiết Kế Chi Tiết (Detail Design)
 
 Tài liệu để **viết code**. Đây là tầng cuối trước khi thi công: mọi thứ ở đây phải cụ thể tới mức
 một người chưa dự họp cũng code được.
 
-> ⚠️ Trạng thái hiện tại: **còn mỏng**. `07-review/DOC_REVIEW.md` xếp "DD gần như trống" vào lỗ hổng
+> Trạng thái hiện tại: **còn mỏng**. `07-review/DOC_REVIEW.md` xếp "DD gần như trống" vào lỗ hổng
 > lớn nhất của bộ tài liệu. Được viết dần theo từng module (batch B3 của `06-plan/DOC_FIX_PLAN.md`),
 > **không viết đủ hết rồi mới code**.
 
