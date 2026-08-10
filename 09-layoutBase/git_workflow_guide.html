@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng Dẫn Git Workflow & Submodule — NestGameV2</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: rgba(17, 24, 39, 0.75);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
+      --bg-code: #030712;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(99, 102, 241, 0.4);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      
+      --accent-primary: #6366f1;
+      --accent-secondary: #06b6d4;
+      --accent-cyan: #22d3ee;
+      --accent-purple: #a855f7;
+      --accent-warning: #f59e0b;
+      --accent-danger: #ef4444;
+      --accent-success: #10b981;
+
+      --glow-primary: rgba(99, 102, 241, 0.25);
+      --glow-danger: rgba(239, 68, 68, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.05) 0%, transparent 60%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.2));
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      border-radius: 9999px;
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 70%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    /* Quick Nav */
+    .quick-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .nav-btn {
+      padding: 0.5rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      color: #fff;
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Card Component */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #ffffff;
+    }
+
+    .card-title .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    /* Interactive Builder */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--glow-primary);
+    }
+
+    select.form-control {
+      cursor: pointer;
+    }
+
+    .validation-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .status-valid {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--accent-success);
+    }
+
+    .status-invalid {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: var(--accent-danger);
+    }
+
+    /* Code Block */
+    .code-container {
+      position: relative;
+      background: var(--bg-code);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+    }
+
+    .code-container pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      color: #e5e7eb;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-muted);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* Table Styling */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .inline-code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      color: var(--accent-cyan);
+    }
+
+    /* Workflow Steps */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 1.25rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: all 0.25 ease;
+    }
+
+    .step-item:hover {
+      border-color: var(--border-accent);
+      background: rgba(99, 102, 241, 0.04);
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px var(--glow-primary);
+    }
+
+    .step-content {
+      flex-grow: 1;
+    }
+
+    .step-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .step-highlight {
+      color: var(--accent-warning);
+      font-weight: 600;
+    }
+
+    /* Pitfalls / Warning Cards */
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .pitfall-card {
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 12px;
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .pitfall-card:hover {
+      border-color: rgba(239, 68, 68, 0.5);
+      box-shadow: 0 4px 20px var(--glow-danger);
+    }
+
+    .pitfall-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--accent-danger);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .pitfall-body {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--accent-success);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 1.8rem; }
+      .card { padding: 1.25rem; }
+      .step-item { flex-direction: column; gap: 0.75rem; }
+      .pitfall-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="badge">NestGameV2 Standard</div>
+      <h1>Hướng Dẫn Git Workflow & Submodule</h1>
+      <p class="subtitle">Quy trình chuẩn hóa đặt tên branch, commit message, đồng bộ submodule và khắc phục 4 vướng mắc thường gặp.</p>
+      
+      <div class="quick-nav">
+        <a href="#naming" class="nav-btn">Luật Đặt Tên</a>
+        <a href="#builder" class="nav-btn">Công Cụ Tạo Branch/Commit</a>
+        <a href="#workflow" class="nav-btn">7 Bước Thực Hiện</a>
+        <a href="#pitfalls" class="nav-btn">4 Chỗ Dễ Vấp</a>
+        <a href="#testing" class="nav-btn">Kỹ Thuật Kiểm Tra</a>
+      </div>
+    </header>
+
+    <!-- SECTION 1: LUẬT ĐẶT TÊN -->
+    <section id="naming" class="card">
+      <div class="card-title">
+        <span class="icon">📋</span>
+        Chuẩn Bị: Luật Đặt Tên (Đọc từ Hook)
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Đối tượng</th>
+              <th>Cú pháp (Format)</th>
+              <th>Ví dụ mẫu</th>
+              <th>Ký tự cho phép / Quy tắc</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Branch (Submodule)</strong></td>
+              <td><span class="inline-code">type(service)/slug</span></td>
+              <td><span class="inline-code">feat(frontend)/iam-login-form</span></td>
+              <td>Slug chỉ dùng: <span class="inline-code">a-z A-Z 0-9 -</span></td>
+            </tr>
+            <tr>
+              <td><strong>Commit dòng 1 (Submodule)</strong></td>
+              <td><span class="inline-code">type(service): mô tả</span></td>
+              <td><span class="inline-code">feat(frontend): add login form for iam module</span></td>
+              <td>Mô tả chỉ dùng: <span class="inline-code">a-z A-Z 0-9 space , . _ -</span><br><em style="color:var(--accent-warning); font-size:0.85rem;">🚫 KHÔNG tiếng Việt có dấu, KHÔNG hai chấm (:), KHÔNG ngoặc (), [], {}</em></td>
+            </tr>
+            <tr>
+              <td><strong>Branch (Repo cha)</strong></td>
+              <td><span class="inline-code">chore/YYMMDD-slug</span></td>
+              <td><span class="inline-code">chore/260809-cap-nhat-con-tro</span></td>
+              <td>Format chuẩn để update submodule pointer</td>
+            </tr>
+            <tr>
+              <td><strong>Commit dòng 1 (Repo cha)</strong></td>
+              <td><span class="inline-code">chore: mô tả</span></td>
+              <td><span class="inline-code">chore: update 05-coding submodule pointer</span></td>
+              <td>Mô tả ngắn gọn mục đích update</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 1.25rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <strong style="color: var(--accent-cyan); font-size: 0.9rem;">Danh sách `type` hợp lệ:</strong>
+          <p style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; color:var(--text-muted); margin-top:0.3rem;">
+            feat | fix | hotfix | docs | style | refactor | perf | test | build | ci | chore | review | BREAKING_CHANGE
+          </p>
+        </div>
+        <div style="flex: 1; min-width: 250px; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <strong style="color: var(--accent-cyan); font-size: 0.9rem;">Danh sách `service` hợp lệ:</strong>
+          <p style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; color:var(--text-muted); margin-top:0.3rem;">
+            frontend | backend | common
+          </p>
+        </div>
+      </div>
+      
+      <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); background: rgba(99, 102, 241, 0.1); padding: 0.75rem 1rem; border-radius: 8px; border-left: 3px solid var(--accent-primary);">
+        💡 <strong>Mẹo:</strong> Nếu muốn viết Tiếng Việt có dấu hoặc giải thích chi tiết, hãy xuống <strong>dòng 2 trở đi</strong> trong Commit Body!
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE BUILDER -->
+    <section id="builder" class="card" style="border-color: var(--border-accent);">
+      <div class="card-title">
+        <span class="icon">⚡</span>
+        Interactive Branch & Commit Generator
+      </div>
+
+      <div class="builder-grid">
+        <div class="form-group">
+          <label for="inputType">Select Type</label>
+          <select id="inputType" class="form-control">
+            <option value="feat">feat (Tính năng mới)</option>
+            <option value="fix">fix (Sửa lỗi)</option>
+            <option value="hotfix">hotfix (Sửa khẩn cấp)</option>
+            <option value="docs">docs (Tài liệu)</option>
+            <option value="style">style (Định dạng code)</option>
+            <option value="refactor">refactor (Tối ưu code)</option>
+            <option value="perf">perf (Hiệu năng)</option>
+            <option value="test">test (Viết test)</option>
+            <option value="build">build (Đóng gói)</option>
+            <option value="ci">ci (Cấu hình CI/CD)</option>
+            <option value="chore">chore (Công việc vụn vặt)</option>
+            <option value="review">review (Review code)</option>
+            <option value="BREAKING_CHANGE">BREAKING_CHANGE (Thay đổi lớn)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputService">Select Service</label>
+          <select id="inputService" class="form-control">
+            <option value="frontend">frontend</option>
+            <option value="backend">backend</option>
+            <option value="common">common</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputSlug">Branch Slug (chỉ a-z, A-Z, 0-9, -)</label>
+          <input type="text" id="inputSlug" class="form-control" value="iam-login-form" placeholder="iam-login-form">
+        </div>
+
+        <div class="form-group">
+          <label for="inputDesc">Commit Description (Không dấu tiếng Việt, không : () [])</label>
+          <input type="text" id="inputDesc" class="form-control" value="add login form for iam module" placeholder="add login form for iam module">
+        </div>
+      </div>
+
+      <div id="validationStatus" class="validation-status status-valid">
+        <span>✓ Hợp lệ! Sẵn sàng tạo branch và commit.</span>
+      </div>
+
+      <div class="form-group">
+        <label>1. Lệnh Tạo Branch (Nhớ dấu nháy kép):</label>
+        <div class="code-container">
+          <pre><code id="outputBranchCmd">git checkout -b "feat(frontend)/iam-login-form"</code></pre>
+          <button class="copy-btn" onclick="copyCode('outputBranchCmd')">📋 Copy</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 0.5rem;">
+        <label>2. Lệnh Commit (Hook commit-msg kiểm tra):</label>
+        <div class="code-container">
+          <pre><code id="outputCommitCmd">git commit -m "feat(frontend): add login form for iam module"</code></pre>
+          <button class="copy-btn" onclick="copyCode('outputCommitCmd')">📋 Copy</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 0.5rem;">
+        <label>3. Lệnh Push Branch:</label>
+        <div class="code-container">
+          <pre><code id="outputPushCmd">git push -u origin "feat(frontend)/iam-login-form"</code></pre>
+          <button class="copy-btn" onclick="copyCode('outputPushCmd')">📋 Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 7 BƯỚC THỰC HIỆN -->
+    <section id="workflow" class="card">
+      <div class="card-title">
+        <span class="icon">🚀</span>
+        Quy Trình 7 Bước Làm Việc Chuẩn Hằng Ngày
+      </div>
+
+      <div class="step-list">
+        <!-- Bước 1 -->
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <div class="step-title">Vào submodule và đồng bộ branch main</div>
+            <div class="code-container">
+              <pre><code>cd d:/prj_nestgameV2/05-coding
+git checkout main
+git pull</code></pre>
+              <button class="copy-btn" onclick="copyText('cd d:/prj_nestgameV2/05-coding\ngit checkout main\ngit pull')">📋 Copy</button>
+            </div>
+            <div class="step-note">Luôn kéo code mới nhất ở <span class="inline-code">main</span> của submodule trước khi bắt đầu tính năng mới.</div>
+          </div>
+        </div>
+
+        <!-- Bước 2 -->
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <div class="step-title">Tạo branch mới (BẮT BUỘC có dấu nháy)</div>
+            <div class="code-container">
+              <pre><code>git checkout -b "feat(frontend)/iam-login-form"</code></pre>
+              <button class="copy-btn" onclick="copyText('git checkout -b &quot;feat(frontend)/iam-login-form&quot;')">📋 Copy</button>
+            </div>
+            <div class="step-note"><span class="step-highlight">Lưu ý quan trọng:</span> Bắt buộc phải bọc tên branch trong dấu ngoặc kép <span class="inline-code">"..."</span> vì tên chứa ngoặc đơn <span class="inline-code">()</span>. Thiếu nháy sẽ làm Shell hiểu sai cú pháp!</div>
+          </div>
+        </div>
+
+        <!-- Bước 3 -->
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <div class="step-title">Code và Commit</div>
+            <div class="code-container">
+              <pre><code>git add <đường dẫn cụ thể>
+git commit -m "feat(frontend): add login form for iam module"</code></pre>
+              <button class="copy-btn" onclick="copyText('git add .\ngit commit -m &quot;feat(frontend): add login form for iam module&quot;')">📋 Copy</button>
+            </div>
+            <div class="step-note">
+              Hook <span class="inline-code">commit-msg</span> sẽ tự động chạy tại đây.<br>
+              ❌ Sai format: In ra Regex báo lỗi & ngắt commit. Bạn chỉ cần <strong>sửa lại message và commit lại</strong> (không cần <span class="inline-code">git reset</span>).
+            </div>
+          </div>
+        </div>
+
+        <!-- Bước 4 -->
+        <div class="step-item">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <div class="step-title">Push branch lên GitHub</div>
+            <div class="code-container">
+              <pre><code>git push -u origin "feat(frontend)/iam-login-form"</code></pre>
+              <button class="copy-btn" onclick="copyText('git push -u origin &quot;feat(frontend)/iam-login-form&quot;')">📋 Copy</button>
+            </div>
+            <div class="step-note">Hook <span class="inline-code">pre-push</span> sẽ chạy tại đây để xác minh lại tên branch hợp lệ.</div>
+          </div>
+        </div>
+
+        <!-- Bước 5 -->
+        <div class="step-item">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <div class="step-title">Mở Pull Request (PR) & Merge</div>
+            <div class="code-container">
+              <pre><code>https://github.com/daiphu1801/PRJ_NestGameV2-coding/pull/new/<tên-branch></code></pre>
+            </div>
+            <div class="step-note">Do <span class="inline-code">gh CLI</span> chưa cài trên máy, hãy sử dụng đường link git được in ra ở terminal ngay sau khi thực hiện lệnh push để mở PR trên trình duyệt và merge.</div>
+          </div>
+        </div>
+
+        <!-- Bước 6 -->
+        <div class="step-item">
+          <div class="step-number">6</div>
+          <div class="step-content">
+            <div class="step-title">Kéo main mới về & Dọn dẹp local branch</div>
+            <div class="code-container">
+              <pre><code>git checkout main
+git fetch origin --prune
+git merge --ff-only origin/main
+git branch -d "feat(frontend)/iam-login-form"</code></pre>
+              <button class="copy-btn" onclick="copyText('git checkout main\ngit fetch origin --prune\ngit merge --ff-only origin/main\ngit branch -d &quot;feat(frontend)/iam-login-form&quot;')">📋 Copy</button>
+            </div>
+            <div class="step-note">
+              Sử dụng cờ <span class="inline-code">--ff-only</span> để nếu có bất kỳ xung đột/bất thường nào thì Git sẽ báo lỗi thay vì âm thầm tạo ra merge commit lạ.
+            </div>
+          </div>
+        </div>
+
+        <!-- Bước 7 -->
+        <div class="step-item" style="border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.03);">
+          <div class="step-number" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">7</div>
+          <div class="step-content">
+            <div class="step-title" style="color: #fbbf24;">Cập nhật con trỏ ở Repo Cha (BƯỚC HAY QUÊN NHẤT! ⚠️)</div>
+            <div class="code-container">
+              <pre><code>cd d:/prj_nestgameV2
+git checkout -b "chore/260809-cap-nhat-con-tro"
+git add 05-coding
+git commit -m "chore: update 05-coding submodule pointer"
+git push -u origin "chore/260809-cap-nhat-con-tro"</code></pre>
+              <button class="copy-btn" onclick="copyText('cd d:/prj_nestgameV2\ngit checkout -b &quot;chore/260809-cap-nhat-con-tro&quot;\ngit add 05-coding\ngit commit -m &quot;chore: update 05-coding submodule pointer&quot;\ngit push -u origin &quot;chore/260809-cap-nhat-con-tro&quot;')">📋 Copy</button>
+            </div>
+            <div class="step-note">Sau khi push ở repo cha, hãy mở PR và merge trên GitHub repo cha để hoàn tất việc cập nhật submodule pointer cho toàn team.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BỐN CHỖ DỄ VẤP -->
+    <section id="pitfalls" class="card">
+      <div class="card-title">
+        <span class="icon">⚠️</span>
+        Bốn Chỗ Dễ Vấp (Gotchas & Troubleshooting)
+      </div>
+
+      <div class="pitfall-grid">
+        <!-- Pitfall 1 -->
+        <div class="pitfall-card">
+          <div class="pitfall-header">
+            <span>1. Không Push Được Từ Branch `main`</span>
+          </div>
+          <div class="pitfall-body">
+            <p><strong>Nguyên nhân:</strong> Hook <span class="inline-code">pre-push</span> kiểm tra tên branch đang checkout. Branch <span class="inline-code">main</span> không khớp regex quy định.</p>
+            <p style="margin-top:0.5rem;"><strong>Ảnh hưởng:</strong> Áp dụng cho mọi lệnh push khi đứng ở <span class="inline-code">main</span> — kể cả lệnh xóa branch remote:</p>
+            <div class="code-container" style="margin: 0.5rem 0;">
+              <pre><code>git push origin --delete <branch>  # BỊ BÁO LỖI NẾU ĐỨNG Ở MAIN</code></pre>
+            </div>
+            <p><strong>Cách xử lý:</strong> Đứng ở một branch hợp lệ khác để xóa, hoặc xóa bằng nút trên GitHub Web. <span style="color:var(--accent-danger);">Cấm lách bằng `--no-verify` vì nexa-commit cấm!</span></p>
+          </div>
+        </div>
+
+        <!-- Pitfall 2 -->
+        <div class="pitfall-card">
+          <div class="pitfall-header">
+            <span>2. Hai Repo - Hai Bộ Luật Khác Nhau</span>
+          </div>
+          <div class="pitfall-body">
+            <p>Không dùng nhầm convention giữa Submodule và Repo Cha!</p>
+            <table style="margin-top: 0.5rem; font-size: 0.85rem;">
+              <thead>
+                <tr>
+                  <th>Repo</th>
+                  <th>Branch Format</th>
+                  <th>Commit Format</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>05-coding</strong></td>
+                  <td><span class="inline-code">feat(frontend)/slug</span></td>
+                  <td><span class="inline-code">feat(frontend): mô tả</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Repo Cha</strong></td>
+                  <td><span class="inline-code">chore/260809-slug</span></td>
+                  <td><span class="inline-code">chore: mô tả</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="margin-top:0.5rem; color: var(--accent-warning); font-size: 0.85rem;">
+              * Lưu ý: Repo cha không có githooks tự động — developer phải tự giác tuân thủ.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pitfall 3 -->
+        <div id="testing" class="pitfall-card" style="grid-column: 1 / -1;">
+          <div class="pitfall-header">
+            <span>3. Kỹ Thuật Kiểm Tra Trước Khi Commit (Dry-Run Validators)</span>
+          </div>
+          <div class="pitfall-body">
+            <p>Muốn kiểm tra trước để đỡ bị hook ngắt/đá commit? Sử dụng các script validator có sẵn:</p>
+            <div class="code-container">
+              <pre><code>cd d:/prj_nestgameV2/05-coding    # BẮT BUỘC: Phải cd vào submodule trước!
+
+# 1. Kiểm tra tên branch hiện tại
+sh .githooks/validate-branch.sh
+
+# 2. Kiểm tra commit message
+echo "feat(frontend): thu message" > /tmp/m.txt && sh .githooks/validate-commit.sh -m /tmp/m.txt</code></pre>
+              <button class="copy-btn" onclick="copyText('cd d:/prj_nestgameV2/05-coding\nsh .githooks/validate-branch.sh\necho &quot;feat(frontend): thu message&quot; > /tmp/m.txt && sh .githooks/validate-commit.sh -m /tmp/m.txt')">📋 Copy</button>
+            </div>
+            <p style="margin-top: 0.5rem;">
+              ⚠️ <strong>Lưu ý kỹ thuật:</strong><br>
+              • <span class="inline-code">validate-commit.sh</span> nhận cờ <span class="inline-code">-m &lt;đường-dẫn-file&gt;</span>, không nhận text trực tiếp và không nhận pipe.<br>
+              • Bắt buộc phải <span class="inline-code">cd</span> vào submodule trước. Vì cả 2 script đều gọi <span class="inline-code">git rev-parse --show-toplevel</span>. Nếu đứng ở repo cha, script sẽ đi kiểm tra branch của repo cha và trả về kết quả sai đối tượng!
+            </p>
+          </div>
+        </div>
+
+        <!-- Pitfall 4 -->
+        <div class="pitfall-card" style="grid-column: 1 / -1;">
+          <div class="pitfall-header">
+            <span>4. Lưu Ý Về Thư Mục `.husky/` Và Multi-Machine Clone</span>
+          </div>
+          <div class="pitfall-body">
+            <p>
+              Bộ hook này nằm trong <span class="inline-code">.gitignore</span> của submodule nên <strong>không đi theo bản clone</strong>.
+            </p>
+            <p style="margin-top: 0.4rem;">
+              👉 Khi clone dự án sang máy khác, máy đó sẽ không có sẵn hook để chặn — mọi luật đặt tên trên đây sẽ thành thuần convention cá nhân. Đây là hệ quả của quyết định thiết kế giữ file config ngoài git tracking.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Element -->
+  <div id="toast" class="toast">Đã copy vào bộ nhớ tạm!</div>
+
+  <!-- JavaScript -->
+  <script>
+    // Elements
+    const inputType = document.getElementById('inputType');
+    const inputService = document.getElementById('inputService');
+    const inputSlug = document.getElementById('inputSlug');
+    const inputDesc = document.getElementById('inputDesc');
+
+    const outputBranchCmd = document.getElementById('outputBranchCmd');
+    const outputCommitCmd = document.getElementById('outputCommitCmd');
+    const outputPushCmd = document.getElementById('outputPushCmd');
+    const validationStatus = document.getElementById('validationStatus');
+
+    // Validation Regex Patterns (Matching git hooks)
+    const slugRegex = /^[a-zA-Z0-9-]+$/;
+    // Commit desc: a-z A-Z 0-9 space , . _ - (No accented Vietnamese, no colons, no brackets)
+    const descRegex = /^[a-zA-Z0-9\s,._-]+$/;
+
+    function updateGenerator() {
+      const type = inputType.value;
+      const service = inputService.value;
+      let slug = inputSlug.value.trim() || 'your-feature-slug';
+      let desc = inputDesc.value.trim() || 'your commit description';
+
+      const branchName = `${type}(${service})/${slug}`;
+      const commitMsg = `${type}(${service}): ${desc}`;
+
+      outputBranchCmd.textContent = `git checkout -b "${branchName}"`;
+      outputCommitCmd.textContent = `git commit -m "${commitMsg}"`;
+      outputPushCmd.textContent = `git push -u origin "${branchName}"`;
+
+      // Check validity
+      const isSlugValid = slugRegex.test(slug);
+      const isDescValid = descRegex.test(desc);
+
+      if (isSlugValid && isDescValid) {
+        validationStatus.className = 'validation-status status-valid';
+        validationStatus.innerHTML = '<span>✓ Hợp lệ! Sẵn sàng tạo branch và commit.</span>';
+      } else {
+        let errorMsg = '❌ Không hợp lệ: ';
+        if (!isSlugValid) errorMsg += 'Slug chỉ được dùng a-z, A-Z, 0-9, dấu gạch ngang (-). ';
+        if (!isDescValid) errorMsg += 'Commit desc không được chứa tiếng Việt có dấu, dấu hai chấm (:), ngoặc (), [], {}.';
+        
+        validationStatus.className = 'validation-status status-invalid';
+        validationStatus.innerHTML = `<span>${errorMsg}</span>`;
+      }
+    }
+
+    [inputType, inputService, inputSlug, inputDesc].forEach(el => {
+      el.addEventListener('input', updateGenerator);
+      el.addEventListener('change', updateGenerator);
+    });
+
+    // Copy to clipboard
+    function copyCode(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      copyText(text);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast();
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+      });
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    // Initial run
+    updateGenerator();
+  </script>
+</body>
+</html>
