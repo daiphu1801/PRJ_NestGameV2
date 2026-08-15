@@ -33,12 +33,18 @@ frontend/src/
 │   └── (routes)/                        # Định tuyến các trang Next.js (App Router)
 │
 ├── views/                               # TẦNG 2: Bố cục UI hoàn chỉnh của các trang (View Compositions - ADR 010)
-│   ├── home/ui/home-page.tsx            # Trang chủ
-│   └── game-detail/ui/game-page.tsx     # Trang chơi game giả lập
+│   ├── home-discovery/                  # Một slice view cho MỖI màn trong 02-rd/screens/
+│   ├── systems-browse/                  #   tên slice = slug của màn, đổi `_` thành `-`
+│   ├── game-detail/                     #   màn CHI TIẾT game (mô tả, bình luận, nút Chơi ngay)
+│   ├── game-playroom/                   #   màn CHƠI game (emulator, save slot, chat) — KHÁC game-detail
+│   ├── profile-settings/
+│   ├── favorites-history/
+│   └── admin/                           #   8 màn admin, mỗi màn một slice con
 │
 ├── widgets/                             # TẦNG 3: Tổ hợp UI lớn kết hợp từ nhiều Feature
-│   ├── header/ui/header.tsx             # Widget thanh điều hướng nổi
-│   └── game-console/ui/save-slots.tsx   # Widget khung chơi game & save slots
+│   ├── app-shell/ui/header.tsx          # Header dùng ở mọi màn người chơi
+│   ├── admin-shell/ui/sidebar.tsx       # Sidebar + khối tình trạng hệ thống của khu vực admin
+│   └── game-console/ui/save-slots.tsx   # Khung chơi game & modal save/load
 │
 ├── features/                            # TẦNG 4: Logic nghiệp vụ mang lại hành động cho người dùng
 │   ├── auth-by-oauth/                   # Tính năng đăng nhập Google OAuth
@@ -48,7 +54,7 @@ frontend/src/
 ├── entities/                            # TẦNG 5: Cấu trúc dữ liệu và UI thuần của thực thể (Business Entities)
 │   ├── game/ui/game-card.tsx            # Component Card Game
 │   ├── user/model/use-user-store.ts     # Zustand store lưu thông tin user hiện tại
-│   └── system/ui/system-badge.tsx       # Component nhãn hệ máy (NES, GBA, J2ME)
+│   └── system/ui/system-badge.tsx       # Nhãn hệ máy — màu lấy từ bản ghi hệ máy, KHÔNG map cứng
 │
 └── shared/                              # TẦNG 6: Tài nguyên, thư viện kỹ thuật và UI Core dùng chung
     ├── ui/                              # Button, Modal, Glass Card dùng chung
@@ -61,6 +67,15 @@ frontend/src/
 >
 > 1. Chỉ được phép `import` từ thư mục A thông qua file `index.ts` nằm ở root của thư mục đó (Ví dụ: `import { GameCard } from '@/entities/game'`).
 > 2. Các thư mục ở tầng cao hơn KHÔNG được phép import từ các thư mục ở tầng thấp hơn. Import theo đúng thứ tự: `app` -> `views` -> `widgets` -> `features` -> `entities` -> `shared`.
+
+**Tên slice `views` khớp slug màn hình.** Mỗi màn trong `02-rd/screens/{user,admin,shared}/` có đúng một
+slice `views`, tên giống slug, `_` đổi thành `-` theo convention thư mục của FSD. Nhờ vậy `grep` một tên là
+ra cả chuỗi RD → BD → DD → code. Danh sách màn: `02-rd/screens/README.md` §2.
+
+**Hai màn dễ nhầm tên, đừng gộp:** `game-detail` là màn *xem* game (mô tả, đánh giá, bình luận, nút "Chơi
+ngay"); `game-playroom` là màn *chơi* game (ba engine, save slot, lobby chat). Bản cũ của tài liệu này gán
+`views/game-detail` nhãn "trang chơi game giả lập" — gộp hai màn làm một là hỏng cả routing lẫn SEO, vì màn
+xem là bề mặt index còn màn chơi thì không.
 
 ### 2.A. Tiêu chí tầng `shared`
 

@@ -21,11 +21,13 @@ DDD giúp giải quyết sự phức tạp của nghiệp vụ bằng cách phâ
 ### B. Clean Architecture (Kiến trúc Sạch)
 Đảm bảo mã nguồn độc lập với Frameworks, UI, Database và các tác nhân bên ngoài:
 * **Quy tắc phụ thuộc (Dependency Rule):** Các lớp bên ngoài chỉ được phép phụ thuộc vào các lớp bên trong, lõi Domain không biết gì về cơ sở dữ liệu hay thư viện Spring Boot.
-* **Tách biệt các tầng:**
-  1. **Domain Layer (Lõi):** Chứa các Aggregates, Value Objects, Domain Services và Interfaces (Ports) của Repository. Không có annotation của JPA (`@Entity`) hay Spring (`@Component`).
-  2. **Application Layer (Use Cases):** Chứa logic điều phối luồng nghiệp vụ (ví dụ: `SaveGameStateUseCase` nhận file, nén dữ liệu, gọi repository lưu trữ).
-  3. **Infrastructure Layer (Adapters):** Thực thi các interface của tầng Domain/Application (như JPA Entities, Spring Data Repositories, kết nối S3/MinIO, cấu hình Security).
-  4. **Presentation Layer:** Điểm tiếp nhận request đầu tiên (REST Controllers, WebSockets endpoints).
+* **Tách biệt các tầng** — bố cục thư mục cụ thể ở `02-rd/system/codebase_structure.md` §3, chốt theo `DEC-2026-0810-ports-in-out-cqrs`:
+  1. **Domain Layer (Lõi):** Aggregates, Value Objects, Domain Services, và **cổng RA** (`domain/ports/out` — repository, hasher, lock). Không có annotation JPA (`@Entity`) hay Spring (`@Component`).
+  2. **Application Layer:** **cổng VÀO** (`application/ports/in`, mỗi ca sử dụng một interface một phương thức) + `command/` (handler làm đổi trạng thái) + `query/` (handler chỉ đọc). Ví dụ: `SaveStateCommandHandler` nhận Command, mở transaction, gọi cổng ra để nén và lưu.
+  3. **Infrastructure Layer (Adapters):** hiện thực các cổng của Domain/Application (JPA entity, Spring Data, S3/MinIO, Redisson, cấu hình Security).
+  4. **Presentation Layer:** điểm tiếp nhận request (REST Controllers, WebSocket endpoints).
+
+  Hai điểm dễ nhầm: **cổng vào không đặt trong `domain`** (chữ ký của nó nhận Command/Query thuộc tầng application, đặt trong domain là import ngược lên application — đúng thứ Dependency Rule cấm); và **`application/usecase/` không còn** — thay bằng cặp `command` / `query`, vì đường ghi cần đi qua aggregate còn đường đọc cần đúng hình dạng màn hình.
 
 ### C. Java 21, Spring Boot 4 & Virtual Threads (Luồng ảo)
 * **Nền tảng đã chốt:** **JDK 21 (LTS)** + **Spring Boot 4.0** (chạy trên Spring Framework 7, Jakarta EE 11, Spring Security 7). Spring Boot 4 lấy JDK 17 làm mức tối thiểu; dự án chọn 21 để dùng Virtual Threads ổn định (GA từ Java 21) và có sẵn record pattern / pattern matching for switch cho tầng Domain.

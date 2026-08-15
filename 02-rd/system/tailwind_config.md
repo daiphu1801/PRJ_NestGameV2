@@ -73,6 +73,27 @@ Tailwind v4 sinh utility class trực tiếp từ tên biến: `--color-x` → `
   --color-ink-3: #5c5a78;
   --color-ink-4: #6a6788;
 
+  /* ── Điểm dừng gradient (bổ sung 2026-08-13) ── */
+  --color-purple-400: #a78bfa;   /* gradient icon/bar, đầu sáng */
+  --color-purple-500: #8b5cf6;   /* gradient nút, đầu sáng */
+  --color-purple-700: #6d28d9;   /* gradient nút + icon/bar, đầu đậm */
+  --color-rose-400: #fb7185;
+  --color-rose-600: #e11d48;
+
+  /* ── Màu chữ trạng thái (đủ tương phản trên nền kính sáng) ── */
+  --color-link-ink: #4c1d95;     /* text link, đậm nhất */
+  --color-violet-ink: #5b21b6;   /* chữ trên tag tím */
+  --color-danger-ink: #b91c1c;   /* chữ trên tag đỏ / hành động phá huỷ trong bảng */
+  --color-success: #10b981;
+  --color-success-ink: #047857;  /* chữ trên tag xanh */
+  --color-info: #0284c7;
+  --color-info-soft: #a5d8fd;
+
+  /* ── Viền nhạt trên nền sáng (không phải viền kính) ── */
+  --color-hairline: rgb(45 32 86 / 0.06);    /* đường kẻ giữa các dòng bảng */
+  --color-hairline-2: rgb(45 32 86 / 0.1);   /* viền ô nhập, nút phụ */
+  --color-hairline-3: rgb(45 32 86 / 0.12);  /* viền switch tắt */
+
   /* ── Dark mode (phụ) — thang trung tính, chốt 2026-08-05 ── */
   --color-retro-black: #070707;  /* nền body dark. KHÔNG dùng #000000 */
   --color-retro-dark: #121212;   /* panel dark. Trước là #0f0f23 (xanh-tím) */
@@ -98,8 +119,20 @@ Tailwind v4 sinh utility class trực tiếp từ tên biến: `--color-x` → `
   --radius-card: 27px;
   --radius-panel-sm: 20px;
   --radius-control: 12px;
+  --radius-tag: 8px;       /* tag / badge trạng thái */
 }
 ```
+
+**Bổ sung 2026-08-13 — bốn nhóm token thêm vào ở trên.** Chúng có trong `09-layoutBase/README.md` (mục
+Design Tokens) và được dùng thật trong `designs/NestGame Admin.dc.html`, nhưng bản trước của khối `@theme`
+này không khai — nên mọi preset ở `02-rd/input/` buộc phải viết hex thô, đúng thứ §4 cấm. Bốn nhóm:
+điểm dừng gradient · màu chữ trạng thái · viền nhạt · `--radius-tag`.
+
+Lưu ý về **màu chữ trạng thái**: `--color-success` (`#10B981`) dùng cho nền và viền tag, còn
+`--color-success-ink` (`#047857`) dùng cho **chữ** — cùng một trạng thái nhưng hai giá trị, vì `#10B981`
+trên nền kính trắng chỉ đạt khoảng 2.5:1, dưới ngưỡng WCAG 2.1 AA cho chữ thường. Cặp
+`retro-rose` / `danger-ink` và `retro-purple` / `violet-ink` cũng vậy. **Đừng gộp lại thành một token** —
+gộp là hoặc mất tương phản chữ, hoặc mất đúng màu nhận diện của nền tag.
 
 `saturate()` không biểu diễn được bằng một token đơn — đặt nó cùng `backdrop-filter` trong class
 `glass-surface` (§3).

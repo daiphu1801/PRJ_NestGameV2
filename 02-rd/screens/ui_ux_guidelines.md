@@ -144,8 +144,8 @@ lúc sửa code không phải đối chiếu lại từ đầu.
 **Phạm vi thiết bị — đã chốt 2026-08-03.** Tối ưu hiển thị cho desktop (`min-width: 1320px`) và **có**
 hỗ trợ responsive. Dưới 1320px: bảng dữ liệu và ma trận nằm trong khung `overflow-x` **riêng của chúng**;
 trang **không bao giờ** cuộn ngang toàn cục; không cắt cột, không ẩn chức năng theo kích thước màn.
-Chi tiết áp dụng cho màn admin: `02-rd/screens/admin_dashboard.md` §2 và
-`03-bd/screens/admin_dashboard.md` §2.
+Chi tiết áp dụng cho màn admin: `02-rd/screens/admin/admin_shell.md` §2 và
+`03-bd/screens/admin/admin_dashboard.md` §2.
 
 `02-rd/req/req.md` vẫn chưa có mục NFR responsive ở mức toàn hệ thống — câu trên hiện chỉ ràng buộc màn
 admin. Các màn còn lại chốt khi viết BD của từng màn.
